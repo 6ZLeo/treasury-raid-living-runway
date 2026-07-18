@@ -694,7 +694,7 @@ export function TreasuryRaidClient() {
         </a>
         <nav aria-label="Primary">
           <a href="#play">How to play</a>
-          <a href="#twin">Twin</a>
+          <a href="#twin">Open world</a>
           <a href="#attack">Attack lab</a>
           <a href="#actions">Action pack</a>
           <a href="#audit">Audit</a>
@@ -723,8 +723,8 @@ export function TreasuryRaidClient() {
           <div className="eyebrow"><span>91-DAY CORPORATE LIQUIDITY TWIN</span><i /></div>
           <h1>Find the smallest chain<br />that can break the company.</h1>
           <p>
-            A playable treasury war room where every tower is a contract, every waterline is
-            reachable cash, and every defense is tested against an adversarial future.
+            A walkable treasury district where invoice cargo becomes future cash, the reservoir
+            shows money usable now, and a risk storm makes the path to payroll visible.
           </p>
         </div>
         <div className="hero-controls">
@@ -735,8 +735,8 @@ export function TreasuryRaidClient() {
             <i aria-hidden="true">ENTER →</i>
           </button>
           <p className="hero-control-note">
-            Every decision now lives inside the district. Use WASD to move, Shift to sprint and
-            E to interact; touch controls appear inside the world on smaller screens.
+            Tally, your in-world guide, explains every landmark. Use WASD to move, Shift to sprint
+            and E to interact; touch controls and a day/night switch live inside the world.
           </p>
         </div>
       </section>
@@ -754,22 +754,22 @@ export function TreasuryRaidClient() {
           <li>
             <span>01 · SCOUT</span>
             <strong>Read the battlefield</strong>
-            <p>Scrub 91 days and inspect contract towers for timing and evidence risk.</p>
+            <p>Walk into the glowing ring and scan invoice cargo that may arrive after payroll.</p>
           </li>
           <li>
             <span>02 · RAID</span>
             <strong>Release the adversary</strong>
-            <p>Launch MVB to reveal the smallest verified chain that can break payroll.</p>
+            <p>Open the storm gate and watch the smallest verified failure chain spread.</p>
           </li>
           <li>
             <span>03 · COUNTERPLAY</span>
             <strong>Spend optionality</strong>
-            <p>Negotiate, draw or defer on a fortified branch without corrupting the ledger.</p>
+            <p>Enter the Action Workshop and build one bounded, ledger-safe defense.</p>
           </li>
           <li>
             <span>04 · WIN</span>
             <strong>Erase the certificate</strong>
-            <p>Contain failure while improving survival, headroom and resilience distance.</p>
+            <p>Return to the storm, seal it and prove the Day 28 neighborhood gets paid.</p>
           </li>
         </ol>
         <button className="play-loop-cta" type="button" onClick={startGuidedRaid}>

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Treasury Raid",
   },
   description:
-    "A playable, adversarial 91-day corporate liquidity twin with deterministic finance and GPT-5.6 strategy.",
+    "A bright open-world corporate treasury game with a deterministic 91-day finance twin and GPT-5.6 strategy.",
   applicationName: "Treasury Raid",
   authors: [{ name: "ZLeo", url: "https://github.com/6ZLeo" }],
   creator: "ZLeo",
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Treasury Raid — The Living Runway",
     description:
-      "Find the smallest plausible chain that can break the company, then play the counterfactual.",
+      "Walk the Treasury District, reveal the smallest failure chain and protect the Day 28 payroll neighborhood.",
     type: "website",
-    images: [{ url: "/og.png", width: 1731, height: 909 }],
+    images: [{ url: "/og-day.png", width: 1672, height: 941 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Treasury Raid — The Living Runway",
-    description: "A playable adversarial corporate-liquidity digital twin.",
-    images: ["/og.png"],
+    description: "A bright open-world corporate-liquidity digital twin.",
+    images: ["/og-day.png"],
   },
 };
 

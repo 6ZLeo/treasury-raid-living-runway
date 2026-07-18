@@ -2679,6 +2679,34 @@ button.world-place-label {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+.world-utility {
+  position: absolute;
+  z-index: 7;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.world-utility button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(180, 215, 211, 0.46);
+  color: #eaf8f5;
+  background: rgba(5, 23, 28, 0.84);
+  font: 800 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.open-world-hud.is-day .world-utility button {
+  border-color: rgba(23, 93, 89, 0.26);
+  color: #173c42;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 22px rgba(30, 84, 80, 0.12);
+}
+
 .world-quest {
   position: absolute;
   top: 68px;
@@ -2741,7 +2769,7 @@ button.world-place-label {
   top: 68px;
   right: 22px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(86px, 1fr));
+  grid-template-columns: repeat(4, minmax(76px, 1fr));
   border: 1px solid rgba(164, 198, 197, 0.26);
   background: rgba(4, 18, 23, 0.88);
   backdrop-filter: blur(12px);
@@ -2772,6 +2800,77 @@ button.world-place-label {
 .world-scoreboard .is-critical strong { color: #ff8879; }
 .world-scoreboard .is-contained strong,
 .world-scoreboard .is-secured strong { color: #5ee6d5; }
+.world-scoreboard .is-intel strong { color: #f3cf68; }
+
+.world-tally-tip {
+  position: absolute;
+  left: 22px;
+  top: 208px;
+  width: min(430px, calc(100% - 44px));
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid rgba(180, 153, 255, 0.4);
+  color: #e9e4ff;
+  background: rgba(21, 19, 45, 0.88);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.world-tally-tip > i,
+.onboarding-guide > i {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #19142d;
+  background: #c7b8ff;
+  font: 900 13px/1 var(--font-geist-mono), monospace;
+  font-style: normal;
+}
+
+.world-tally-tip p {
+  margin: 0;
+  color: #c8c1de;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.world-tally-tip p > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #c7b8ff;
+  font: 800 9px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+}
+
+.open-world-hud.is-day .world-quest,
+.open-world-hud.is-day .world-scoreboard {
+  color: #17343b;
+  border-color: rgba(29, 104, 98, 0.26);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 40px rgba(44, 97, 92, 0.14);
+}
+
+.open-world-hud.is-day .world-quest > span { color: #007b72; }
+.open-world-hud.is-day .world-quest > p { color: #536f72; }
+.open-world-hud.is-day .world-scoreboard span { color: #648083; }
+.open-world-hud.is-day .world-scoreboard > div + div { border-color: rgba(29, 104, 98, 0.16); }
+.open-world-hud.is-day .world-scoreboard .is-contained strong,
+.open-world-hud.is-day .world-scoreboard .is-secured strong { color: #007b72; }
+.open-world-hud.is-day .world-scoreboard .is-critical strong { color: #c94436; }
+.open-world-hud.is-day .world-scoreboard .is-intel strong { color: #8a6400; }
+.open-world-hud.is-day .world-tally-tip {
+  color: #2d2750;
+  border-color: rgba(100, 76, 181, 0.25);
+  background: rgba(250, 248, 255, 0.92);
+  box-shadow: 0 14px 34px rgba(54, 68, 91, 0.12);
+}
+.open-world-hud.is-day .world-tally-tip p { color: #5f5976; }
+.open-world-hud.is-day .world-tally-tip p > span { color: #684ab5; }
 
 .world-toast {
   position: absolute;
@@ -2786,6 +2885,13 @@ button.world-place-label {
   font: 650 12px/1.4 var(--font-geist-mono), monospace;
   text-align: center;
   transform: translateX(-50%);
+}
+
+.open-world-hud.is-day .world-toast {
+  color: #173b40;
+  border-color: rgba(0, 123, 114, 0.32);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 32px rgba(36, 80, 78, 0.18);
 }
 
 .world-controls {
@@ -2845,6 +2951,134 @@ button.world-place-label {
   font-size: 11px;
   letter-spacing: 0.07em;
 }
+
+.open-world-hud.is-day .control-pad button,
+.open-world-hud.is-day .control-interact {
+  color: #173b40;
+  border-color: rgba(0, 100, 93, 0.34);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(44, 88, 84, 0.16);
+}
+
+.open-world-hud.is-day .control-pad button:hover,
+.open-world-hud.is-day .control-pad button:active,
+.open-world-hud.is-day .control-interact:hover,
+.open-world-hud.is-day .control-interact:active {
+  color: #ffffff;
+  background: #007b72;
+}
+
+.world-onboarding {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  width: min(650px, calc(100% - 44px));
+  padding: 25px;
+  display: grid;
+  gap: 15px;
+  border: 2px solid #58d7c4;
+  color: #eef9f6;
+  background: rgba(5, 22, 28, 0.96);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(20px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.open-world-hud.is-day .world-onboarding {
+  color: #17343b;
+  border-color: #0b8f83;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 30px 100px rgba(37, 82, 79, 0.26);
+}
+
+.onboarding-guide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c7b8ff;
+  font: 800 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+}
+
+.open-world-hud.is-day .onboarding-guide { color: #684ab5; }
+.world-onboarding h2 { margin: 0; font-size: 27px; line-height: 1.1; }
+.world-onboarding > p { margin: 0; color: #b7c9c6; font-size: 14px; line-height: 1.55; }
+.open-world-hud.is-day .world-onboarding > p { color: #536e71; }
+
+.world-meaning-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.world-meaning-grid > div {
+  min-height: 70px;
+  padding: 11px;
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(164, 204, 200, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.open-world-hud.is-day .world-meaning-grid > div {
+  border-color: rgba(34, 104, 99, 0.16);
+  background: #f2f8f5;
+}
+
+.world-meaning-grid > div > i {
+  color: #5ee6d5;
+  font: 800 27px/1 var(--font-geist-mono), monospace;
+  font-style: normal;
+  text-align: center;
+}
+
+.open-world-hud.is-day .world-meaning-grid > div > i { color: #007b72; }
+.world-meaning-grid > div > span { display: grid; gap: 5px; }
+.world-meaning-grid strong { font-size: 13px; }
+.world-meaning-grid small { color: #94aaa8; font-size: 11px; line-height: 1.3; }
+.open-world-hud.is-day .world-meaning-grid small { color: #60797b; }
+
+.onboarding-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onboarding-controls span {
+  min-height: 34px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(164, 204, 200, 0.2);
+  font: 750 10px/1 var(--font-geist-mono), monospace;
+}
+
+.onboarding-controls kbd {
+  color: #5ee6d5;
+  font: inherit;
+}
+
+.open-world-hud.is-day .onboarding-controls span { border-color: rgba(34, 104, 99, 0.18); }
+.open-world-hud.is-day .onboarding-controls kbd { color: #007b72; }
+
+.world-onboarding > button {
+  min-height: 48px;
+  border: 0;
+  color: #062a2d;
+  background: #5ee6d5;
+  font: 850 11px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.open-world-hud.is-day .world-onboarding > button { color: #ffffff; background: #007b72; }
+.world-onboarding > small { color: #8ba3a1; font-size: 10px; line-height: 1.35; text-align: center; }
+.open-world-hud.is-day .world-onboarding > small { color: #60797b; }
 
 .world-compass-card {
   position: absolute;
@@ -3010,6 +3244,47 @@ button.world-place-label {
 .continuity-action-forge { display: grid; gap: 6px; }
 .continuity-mission .continuity-oracle { border-color: rgba(180, 153, 255, 0.54); color: #cbbcff; }
 
+.continuity-world--day {
+  color: #17343b;
+  background:
+    radial-gradient(circle at 22% 45%, rgba(0, 123, 114, 0.1), transparent 23rem),
+    linear-gradient(180deg, #d8f0ef, #b7d9cc);
+}
+
+.continuity-world--day .continuity-notice,
+.continuity-world--day .continuity-mission {
+  color: #17343b;
+  border-color: rgba(0, 123, 114, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 30px rgba(34, 82, 78, 0.12);
+}
+
+.continuity-world--day .continuity-notice p,
+.continuity-world--day .continuity-legend,
+.continuity-world--day .continuity-selection small {
+  color: #536f72;
+}
+
+.continuity-world--day .continuity-map {
+  border-color: rgba(27, 91, 87, 0.25);
+  background: rgba(235, 246, 241, 0.88);
+}
+
+.continuity-world--day .continuity-grid {
+  opacity: 0.36;
+}
+
+.continuity-world--day .continuity-selection {
+  color: #17343b;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.continuity-world--day .continuity-mission button {
+  color: #075c55;
+  border-color: rgba(0, 123, 114, 0.38);
+  background: rgba(0, 123, 114, 0.07);
+}
+
 @media (max-width: 980px) {
   .world-quest {
     width: min(430px, calc(100% - 44px));
@@ -3020,6 +3295,7 @@ button.world-place-label {
     left: 22px;
     right: auto;
   }
+  .world-tally-tip { top: 258px; }
   .world-compass-card small { display: none; }
   .world-toast { max-width: calc(100% - 330px); }
 }
@@ -3033,6 +3309,8 @@ button.world-place-label {
   }
   .world-frame--open .world-toolbar { left: 12px; right: 12px; }
   .world-frame--open .world-toolbar div { display: none; }
+  .world-utility { top: 10px; right: 10px; }
+  .world-utility button { min-height: 30px; padding: 0 8px; font-size: 9px; }
   .world-quest {
     top: 54px;
     left: 12px;
@@ -3045,10 +3323,13 @@ button.world-place-label {
     top: 174px;
     left: 12px;
     right: 12px;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
-  .world-scoreboard > div { min-height: 52px; padding: 8px; }
-  .world-scoreboard strong { font-size: 13px; }
+  .world-scoreboard > div { min-height: 52px; padding: 7px 5px; }
+  .world-scoreboard span { font-size: 8px; }
+  .world-scoreboard strong { font-size: 12px; }
+  .world-tally-tip { top: 238px; left: 12px; width: calc(100% - 24px); padding: 9px 10px; }
+  .world-tally-tip p { font-size: 11px; }
   .world-controls { left: 12px; bottom: 12px; }
   .control-pad { width: 110px; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 34px); gap: 4px; }
   .control-interact { min-width: 96px; min-height: 46px; }
@@ -3060,6 +3341,21 @@ button.world-place-label {
   .world-place-label > strong { font-size: 13px; }
   .objective-marker strong { font-size: 13px; }
   .forge-menu { width: min(390px, calc(100vw - 24px)); }
+  .world-onboarding {
+    width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+    padding: 16px;
+    gap: 11px;
+    overflow: auto;
+  }
+  .world-onboarding h2 { font-size: 21px; }
+  .world-onboarding > p { font-size: 12px; line-height: 1.4; }
+  .world-meaning-grid { gap: 5px; }
+  .world-meaning-grid > div { min-height: 62px; padding: 8px; grid-template-columns: 27px 1fr; gap: 6px; }
+  .world-meaning-grid > div > i { font-size: 21px; }
+  .world-meaning-grid strong { font-size: 11px; }
+  .world-meaning-grid small { font-size: 9px; }
+  .onboarding-controls span { min-height: 29px; padding: 0 7px; font-size: 9px; }
   .after-action-heading { grid-template-columns: 1fr; gap: 8px; margin-left: 18px; margin-right: 18px; }
   .continuity-mission { margin-left: 12px; margin-right: 12px; }
 }

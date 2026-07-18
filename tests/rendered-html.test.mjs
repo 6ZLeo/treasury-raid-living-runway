@@ -42,6 +42,8 @@ test("server-renders the complete Treasury Raid experience", async () => {
   assert.match(html, /Break the runway/);
   assert.match(html, /OPEN-WORLD TREASURY MISSION/);
   assert.match(html, /Enter Treasury District as the crisis controller/);
+  assert.match(html, /Tally, your in-world guide/);
+  assert.match(html, /day\/night switch/);
   assert.match(html, /PLAYABLE TREASURY DISTRICT/);
   assert.match(html, /WASD MOVE/);
   assert.match(html, /SCAN NORTHSTAR/);
@@ -52,6 +54,7 @@ test("server-renders the complete Treasury Raid experience", async () => {
   assert.match(html, /2D AUDIT MODE/);
   assert.match(html, /3D CAPABILITY CHECK/);
   assert.match(html, /auditable 2D twin/);
+  assert.match(html, /og-day\.png/);
   assert.doesNotMatch(html, /Materializing ledger geometry/);
   assert.doesNotMatch(html, /codex-preview/);
   assert.doesNotMatch(html, /Your site is taking shape/);

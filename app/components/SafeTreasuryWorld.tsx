@@ -89,7 +89,7 @@ function ContinuityWorld({
 
   return (
     <div
-      className="continuity-world"
+      className="continuity-world continuity-world--day"
       data-world-mode="continuity"
       role="region"
       aria-label="Two-dimensional corporate liquidity twin"
