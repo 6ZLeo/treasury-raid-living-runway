@@ -180,6 +180,33 @@ const initialActions: ActionItem[] = [
   },
 ];
 
+const missionSteps = [
+  {
+    id: "scout",
+    label: "SCOUT",
+    title: "Find the weak cash node",
+    instruction: "Move the timeline or inspect a receivable tower.",
+  },
+  {
+    id: "raid",
+    label: "RAID",
+    title: "Release the MVB adversary",
+    instruction: "Launch the red MVB raid inside the treasury city.",
+  },
+  {
+    id: "counter",
+    label: "COUNTERPLAY",
+    title: "Commit one ledger-safe defense",
+    instruction: "Simulate an action or negotiate an earlier settlement.",
+  },
+  {
+    id: "contain",
+    label: "CONTAIN",
+    title: "Close the failure path",
+    instruction: "Return to the city and contain the active raid.",
+  },
+] as const;
+
 type RaidResponse = {
   source: "openai-responses" | "deterministic-fallback";
   model: string | null;
@@ -263,6 +290,75 @@ function Timeline({ day, onChange }: { day: number; onChange: (value: number) =>
       <div className="shadow-tail">
         <span style={{ width: String((91 / 365) * 100) + "%" }} />
         <p>Day 92–365 shadow tail watches annual covenant and refinancing cliffs</p>
+      </div>
+    </section>
+  );
+}
+
+function MissionHud({
+  step,
+  score,
+  commandPoints,
+  threat,
+  onReset,
+}: {
+  step: number;
+  score: number;
+  commandPoints: number;
+  threat: "DORMANT" | "CRITICAL" | "CONTAINED" | "SECURED";
+  onReset: () => void;
+}) {
+  const complete = step >= missionSteps.length;
+  const current = missionSteps[Math.min(step, missionSteps.length - 1)] ?? missionSteps[3];
+
+  return (
+    <section
+      className={"mission-hud " + (complete ? "is-complete" : "")}
+      id="mission"
+      aria-live="polite"
+      aria-label="Guided raid mission status"
+    >
+      <div className="mission-brief">
+        <span>{complete ? "MISSION CLEARED" : `GUIDED RAID · ${step + 1}/4`}</span>
+        <strong>{complete ? "Payroll runway secured" : current.title}</strong>
+        <p>
+          {complete
+            ? "The verified failure path is closed. Replay to beat the score with a cheaper defense."
+            : current.instruction}
+        </p>
+      </div>
+
+      <ol className="mission-progress">
+        {missionSteps.map((item, index) => (
+          <li
+            key={item.id}
+            className={
+              index < step ? "is-done" : index === step && !complete ? "is-current" : ""
+            }
+          >
+            <i>{index < step ? "✓" : index + 1}</i>
+            <span>
+              <small>{item.label}</small>
+              <strong>{item.title}</strong>
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mission-scoreboard">
+        <div>
+          <span>SCORE</span>
+          <strong>{score}</strong>
+        </div>
+        <div>
+          <span>COMMAND</span>
+          <strong>{commandPoints} CP</strong>
+        </div>
+        <div className={"threat threat--" + threat.toLowerCase()}>
+          <span>THREAT</span>
+          <strong>{threat}</strong>
+        </div>
+        <button type="button" onClick={onReset}>{complete ? "PLAY AGAIN" : "RESET"}</button>
       </div>
     </section>
   );
@@ -403,6 +499,8 @@ export function TreasuryRaidClient() {
   const [branch, setBranch] = useState<WorldBranch>("baseline");
   const [day, setDay] = useState(12);
   const [raidActive, setRaidActive] = useState(false);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [missionStep, setMissionStep] = useState(0);
   const [selectedId, setSelectedId] = useState(initialReceivables[0].id);
   const [receivables, setReceivables] = useState(initialReceivables);
   const [actions, setActions] = useState(initialActions);
@@ -425,6 +523,23 @@ export function TreasuryRaidClient() {
     profile.headroom - (raidActive ? (branch === "baseline" ? 0.48875 : 0.05) : 0);
   const liquidityRatio = Math.max(0.05, Math.min(1, availableLiquidity / 2300000));
   const failureDay = branch === "baseline" ? 28 : 61;
+  const simulatedActions = actions.filter((item) => item.status === "simulated").length;
+  const commandPoints = Math.max(0, 3 - simulatedActions);
+  const score = Math.max(
+    0,
+    Math.round(
+      survival * 500 + Math.max(headroom, 0) * 260 + profile.distance * 70 -
+        profile.carryingCost / 2000,
+    ),
+  );
+  const threat: "DORMANT" | "CRITICAL" | "CONTAINED" | "SECURED" =
+    missionStep >= missionSteps.length
+      ? "SECURED"
+      : raidActive
+        ? branch === "baseline"
+          ? "CRITICAL"
+          : "CONTAINED"
+        : "DORMANT";
 
   const metricPayload = useMemo(
     () => ({
@@ -450,9 +565,36 @@ export function TreasuryRaidClient() {
     ],
   );
 
+  function startGuidedRaid() {
+    setGameStarted(true);
+    setMissionStep(0);
+    setBranch("baseline");
+    setDay(12);
+    setRaidActive(false);
+    setSelectedId(initialReceivables[0].id);
+    setReceivables(initialReceivables);
+    setActions(initialActions);
+    setResponse(null);
+    setNegotiating(false);
+    window.requestAnimationFrame(() => {
+      document.getElementById("mission")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function scoutDay(value: number) {
+    setDay(value);
+    if (gameStarted && value !== 12) setMissionStep((current) => Math.max(current, 1));
+  }
+
+  function scoutNode(id: string) {
+    setSelectedId(id);
+    if (gameStarted) setMissionStep((current) => Math.max(current, 1));
+  }
+
   async function runDirector() {
     setLoading(true);
     setRaidActive(true);
+    if (gameStarted) setMissionStep((current) => Math.max(current, 2));
     setDay((value) => Math.max(value, 21));
     try {
       const request = await fetch("/api/raid", {
@@ -487,7 +629,14 @@ export function TreasuryRaidClient() {
   }
 
   function launchRaid() {
-    setRaidActive((value) => !value);
+    const next = !raidActive;
+    setRaidActive(next);
+    if (gameStarted) {
+      if (next) setMissionStep((current) => Math.max(current, 2));
+      if (!next && branch === "fortified") {
+        setMissionStep((current) => (current >= 3 ? 4 : current));
+      }
+    }
     setDay((value) => (value < 17 ? 21 : value));
     setResponse(null);
   }
@@ -495,8 +644,9 @@ export function TreasuryRaidClient() {
   function simulateAction(id: string) {
     setBranch("fortified");
     setActions((items) =>
-      items.map((item) => (item.id === id ? { ...item, status: "simulated" as const } : item)),
+        items.map((item) => (item.id === id ? { ...item, status: "simulated" as const } : item)),
     );
+    if (gameStarted) setMissionStep((current) => Math.max(current, 3));
   }
 
   function acceptOffer(probability: number, amount: number) {
@@ -519,6 +669,7 @@ export function TreasuryRaidClient() {
       ),
     );
     setBranch("fortified");
+    if (gameStarted) setMissionStep((current) => Math.max(current, 3));
     setNegotiating(false);
   }
 
@@ -579,6 +730,12 @@ export function TreasuryRaidClient() {
           </p>
         </div>
         <div className="hero-controls">
+          <button className="mission-launcher" type="button" onClick={startGuidedRaid}>
+            <span>NEW GUIDED MISSION</span>
+            <strong>Stop the Day 28 payroll breach</strong>
+            <small>4 moves · approximately 4 minutes</small>
+            <i aria-hidden="true">START →</i>
+          </button>
           <div className="branch-switcher" role="group" aria-label="Simulation branch">
             {(Object.keys(profiles) as WorldBranch[]).map((id) => (
               <button
@@ -630,10 +787,20 @@ export function TreasuryRaidClient() {
             <p>Contain failure while improving survival, headroom and resilience distance.</p>
           </li>
         </ol>
-        <a className="play-loop-cta" href="#twin">
+        <button className="play-loop-cta" type="button" onClick={startGuidedRaid}>
           ENTER WAR ROOM <span aria-hidden="true">↓</span>
-        </a>
+        </button>
       </section>
+
+      {gameStarted && (
+        <MissionHud
+          step={missionStep}
+          score={score}
+          commandPoints={commandPoints}
+          threat={threat}
+          onReset={startGuidedRaid}
+        />
+      )}
 
       <section className="metric-ribbon" aria-label="Treasury metrics">
         <MetricCard
@@ -663,21 +830,43 @@ export function TreasuryRaidClient() {
       </section>
 
       <section className="twin-section" id="twin">
-        <Timeline day={day} onChange={setDay} />
+        <Timeline day={day} onChange={scoutDay} />
         <div className="twin-layout">
-          <div className="world-frame">
+          <div
+            className={
+              "world-frame " +
+              (gameStarted && (missionStep === 0 || missionStep === 1 || missionStep === 3)
+                ? "is-mission-target"
+                : "")
+            }
+          >
             <div className="world-toolbar">
               <span><i /> SEMANTIC 3D TWIN</span>
               <div>
-                <button type="button" className={raidActive ? "is-active" : ""} onClick={launchRaid}>
+                <button
+                  type="button"
+                  className={
+                    (raidActive ? "is-active " : "") +
+                    (gameStarted && (missionStep === 1 || missionStep === 3)
+                      ? "is-guided-target"
+                      : "")
+                  }
+                  onClick={launchRaid}
+                >
                   {raidActive ? "Contain raid" : "Launch MVB raid"}
                 </button>
               </div>
             </div>
+            {gameStarted && missionStep < 4 && (
+              <div className="world-mission-prompt">
+                <span>NEXT MOVE</span>
+                <strong>{missionSteps[missionStep].instruction}</strong>
+              </div>
+            )}
             <SafeTreasuryWorld
               receivables={receivables}
               selectedId={selectedId}
-              onSelect={setSelectedId}
+              onSelect={scoutNode}
               day={day}
               branch={branch}
               raidActive={raidActive}
@@ -704,7 +893,7 @@ export function TreasuryRaidClient() {
         <RaidDirector response={response} loading={loading} onRun={runDirector} />
       </section>
 
-      <div id="actions">
+      <div id="actions" className={gameStarted && missionStep === 2 ? "is-mission-target" : ""}>
         <ActionPack actions={actions} onSimulate={simulateAction} />
       </div>
 
@@ -731,7 +920,7 @@ export function TreasuryRaidClient() {
       </section>
 
       <div id="audit">
-        <AuditTable receivables={receivables} selectedId={selectedId} onSelect={setSelectedId} />
+        <AuditTable receivables={receivables} selectedId={selectedId} onSelect={scoutNode} />
       </div>
 
       <footer>
@@ -743,7 +932,12 @@ export function TreasuryRaidClient() {
           Simulation is decision support, not a bank balance. Ledger, covenant formula versions,
           evidence lineage and model provenance are retained for every branch.
         </p>
-        <span>BUILD WEEK · FINTECH / WORK & PRODUCTIVITY</span>
+        <div className="creator-credit">
+          <span>BUILD WEEK · FINTECH / WORK &amp; PRODUCTIVITY</span>
+          <a href="https://github.com/6ZLeo" target="_blank" rel="me noopener noreferrer">
+            Designed &amp; built by <strong>ZLeo</strong> ↗
+          </a>
+        </div>
       </footer>
 
       {negotiating && (

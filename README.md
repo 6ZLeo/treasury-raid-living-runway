@@ -57,7 +57,9 @@ The seeded demo finds this shortest verified chain:
 - Always-available 2D continuity twin with WebGL capability detection, renderer
   deadline, context-loss recovery and manual 3D retry.
 - Four-step Scout → Raid → Counterplay → Win onboarding loop.
+- Stateful Guided Raid HUD with threat, command points, score, completion and replay.
 - Legibility-first light theme with a persistent dark war-room alternative.
+- Created by [ZLeo](https://github.com/6ZLeo).
 - Timeline scrubber tied to deterministic daily engine state.
 - Baseline, fortified and efficient immutable branches.
 - Minimum Viable Bankruptcy attack certificate.

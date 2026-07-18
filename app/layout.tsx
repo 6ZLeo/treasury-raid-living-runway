@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   description:
     "A playable, adversarial 91-day corporate liquidity twin with deterministic finance and GPT-5.6 strategy.",
   applicationName: "Treasury Raid",
+  authors: [{ name: "ZLeo", url: "https://github.com/6ZLeo" }],
+  creator: "ZLeo",
   keywords: [
     "corporate treasury",
     "cash flow",

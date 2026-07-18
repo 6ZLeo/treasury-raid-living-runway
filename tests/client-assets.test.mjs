@@ -61,4 +61,9 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
   assert.match(layout, /localStorage\.getItem\('treasury-raid-theme'\)/);
   assert.match(styles, /:root\[data-theme="dark"\]/);
   assert.match(styles, /\.theme-toggle/);
+  assert.match(source, /const missionSteps/);
+  assert.match(source, /function startGuidedRaid/);
+  assert.match(source, /setMissionStep/);
+  assert.match(styles, /\.mission-hud/);
+  assert.match(styles, /Legibility floor/);
 });

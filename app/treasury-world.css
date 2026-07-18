@@ -2727,3 +2727,537 @@ footer > span {
   --coral: #ff7a68;
   --gold: #dfbf6b;
 }
+
+/* Guided game layer */
+.mission-launcher {
+  position: relative;
+  width: 100%;
+  min-height: 104px;
+  margin-bottom: 12px;
+  padding: 19px 132px 19px 20px;
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--aqua);
+  color: var(--paper);
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--aqua), transparent 90%), transparent),
+    var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--aqua), transparent 88%);
+}
+
+.mission-launcher::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--aqua), transparent 78%);
+  pointer-events: none;
+}
+
+.mission-launcher > span {
+  color: var(--aqua);
+  font: 700 11px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.12em;
+}
+
+.mission-launcher > strong {
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.mission-launcher > small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mission-launcher > i {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  min-width: 84px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+  font: 750 11px/1 var(--font-geist-mono), monospace;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.mission-hud {
+  position: sticky;
+  top: 86px;
+  z-index: 34;
+  max-width: 1366px;
+  margin: 0 auto 24px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.78fr) minmax(480px, 2fr) minmax(230px, 0.75fr);
+  align-items: stretch;
+  gap: 18px;
+  border: 1px solid var(--aqua);
+  background: color-mix(in srgb, var(--ink-2), transparent 4%);
+  box-shadow: 0 20px 56px color-mix(in srgb, var(--aqua), transparent 86%);
+  backdrop-filter: blur(24px);
+}
+
+.mission-hud.is-complete {
+  border-color: var(--gold);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--gold), transparent 84%), transparent 24rem),
+    color-mix(in srgb, var(--ink-2), transparent 3%);
+}
+
+.mission-brief {
+  padding: 8px 5px;
+}
+
+.mission-brief > span {
+  color: var(--aqua);
+  font: 750 11px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.12em;
+}
+
+.mission-hud.is-complete .mission-brief > span {
+  color: var(--gold);
+}
+
+.mission-brief > strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.mission-brief > p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mission-progress {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.mission-progress li {
+  position: relative;
+  min-width: 0;
+  padding: 13px 10px;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink-3), transparent 68%);
+}
+
+.mission-progress li + li {
+  border-left: 1px solid var(--line);
+}
+
+.mission-progress li > i {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 750 11px/1 var(--font-geist-mono), monospace;
+  font-style: normal;
+}
+
+.mission-progress li > span {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.mission-progress small {
+  font: 750 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.mission-progress strong {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.mission-progress li.is-current {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--aqua), transparent 88%);
+  box-shadow: inset 0 -3px 0 var(--aqua);
+}
+
+.mission-progress li.is-current > i,
+.mission-progress li.is-done > i {
+  color: var(--ink);
+  border-color: var(--aqua);
+  background: var(--aqua);
+}
+
+.mission-progress li.is-done {
+  color: var(--aqua);
+}
+
+.mission-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+}
+
+.mission-scoreboard > div {
+  min-width: 0;
+  padding: 12px 10px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+}
+
+.mission-scoreboard > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.mission-scoreboard span {
+  color: var(--muted);
+  font: 700 9px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.mission-scoreboard strong {
+  font-size: 15px;
+}
+
+.mission-scoreboard .threat--critical strong {
+  color: var(--coral);
+}
+
+.mission-scoreboard .threat--contained strong,
+.mission-scoreboard .threat--secured strong {
+  color: var(--aqua);
+}
+
+.mission-scoreboard > button {
+  grid-column: 1 / -1;
+  min-height: 32px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  color: var(--paper);
+  background: transparent;
+  font: 750 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.mission-scoreboard > button:hover {
+  color: var(--ink);
+  background: var(--aqua);
+}
+
+.world-mission-prompt {
+  position: absolute;
+  z-index: 5;
+  top: 76px;
+  left: 20px;
+  max-width: min(420px, calc(100% - 40px));
+  padding: 13px 16px;
+  display: grid;
+  gap: 6px;
+  border-left: 3px solid var(--aqua);
+  color: #f2eee5;
+  background: rgba(4, 16, 21, 0.88);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.world-mission-prompt span {
+  color: var(--aqua);
+  font: 750 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.12em;
+}
+
+.world-mission-prompt strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.world-frame.is-mission-target,
+#actions.is-mission-target .action-pack {
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--aqua), transparent 68%),
+    0 22px 54px color-mix(in srgb, var(--aqua), transparent 84%);
+}
+
+.world-toolbar button.is-guided-target,
+#actions.is-mission-target .action-card button {
+  animation: guided-target-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes guided-target-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--aqua), transparent 45%);
+  }
+  50% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+.creator-credit {
+  justify-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  text-align: right;
+}
+
+.creator-credit > span {
+  color: var(--muted);
+  font: 700 10px/1.35 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.creator-credit > a {
+  color: var(--paper);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.creator-credit > a strong {
+  color: var(--aqua);
+}
+
+.creator-credit > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Legibility floor: informational copy should never look like decorative microtype. */
+.topbar nav a {
+  font-size: 13px;
+}
+
+.brand strong {
+  font-size: 13px;
+}
+
+.brand small,
+.system-status span,
+.system-status small,
+.eyebrow,
+.branch-switcher button small,
+.metric-label,
+.timeline-head,
+.event-pin small,
+.world-toolbar > span,
+.panel-kicker,
+.risk-chip,
+.resilience-orb small,
+.director-status,
+.brief-source,
+.action-state,
+.verified-chip,
+.table-count,
+.model-strip div span,
+.audit-table th,
+.npc-row span,
+.offer-grid legend,
+.negotiation-impact span {
+  font-size: 11px;
+}
+
+.branch-switcher button span,
+.branch-legend,
+.metric-card > span,
+.shadow-tail p,
+.world-legend,
+.dossier-heading p,
+.dossier-grid dt,
+.action-card dt,
+.evidence-box span,
+.attack-chain p,
+.chain-meta,
+.chain-meta small,
+.certificate-proof small,
+.director-empty p,
+.brief-source small,
+.director-brief li,
+.director-brief blockquote,
+.director-footer p,
+.guardrail,
+.action-card > button,
+.model-strip div strong,
+.audit-table td,
+footer,
+.offer-grid span,
+.negotiation-impact p {
+  font-size: 12px;
+}
+
+footer p {
+  font-size: 12px;
+}
+
+.dossier-grid dd,
+.action-card dd,
+.npc-message {
+  font-size: 14px;
+}
+
+.play-loop-intro p {
+  font-size: 13px;
+}
+
+.play-loop-intro > span,
+.play-loop li > span,
+.play-loop-cta {
+  font-size: 11px;
+}
+
+.theme-label,
+.mission-progress small,
+.mission-scoreboard span,
+.mission-scoreboard > button,
+.world-mission-prompt span,
+.creator-credit > span {
+  font-size: 11px;
+}
+
+.continuity-notice span,
+.continuity-notice button {
+  font-size: 11px;
+}
+
+.continuity-notice p {
+  font-size: 12px;
+}
+
+.continuity-reservoir > span,
+.continuity-citadel > span,
+.continuity-payroll > span,
+.continuity-selection span {
+  font-size: 10px;
+}
+
+.continuity-reservoir > strong,
+.continuity-citadel > strong,
+.continuity-payroll > strong,
+.continuity-selection strong {
+  font-size: 12px;
+}
+
+.continuity-selection small,
+.continuity-tower > span {
+  font-size: 10px;
+}
+
+.world-label span {
+  font-size: 10px;
+}
+
+.world-label strong {
+  font-size: 11px;
+}
+
+.play-loop li strong {
+  font-size: 14px;
+}
+
+.play-loop li p {
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .mission-hud {
+    position: relative;
+    top: auto;
+    margin-left: 22px;
+    margin-right: 22px;
+    grid-template-columns: 1fr;
+  }
+
+  .mission-scoreboard {
+    grid-template-columns: repeat(3, 1fr) minmax(90px, 0.75fr);
+  }
+
+  .mission-scoreboard > button {
+    grid-column: auto;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 780px) {
+  .mission-hud {
+    margin-left: 18px;
+    margin-right: 18px;
+    padding: 14px;
+  }
+
+  .mission-progress {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mission-progress li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .mission-progress li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .creator-credit {
+    justify-self: start;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .mission-launcher {
+    padding-right: 20px;
+    padding-bottom: 78px;
+  }
+
+  .mission-launcher > i {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 18px;
+  }
+
+  .mission-progress,
+  .mission-scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-progress li + li,
+  .mission-progress li:nth-child(3),
+  .mission-scoreboard > div + div {
+    border-left: 0;
+  }
+
+  .mission-progress li:nth-child(n + 2),
+  .mission-scoreboard > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .mission-scoreboard > button {
+    grid-column: 1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .world-mission-prompt {
+    top: 58px;
+    left: 13px;
+    max-width: calc(100% - 26px);
+  }
+}
