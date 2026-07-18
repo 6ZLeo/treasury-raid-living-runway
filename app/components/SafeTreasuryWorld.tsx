@@ -79,6 +79,13 @@ function ContinuityWorld({
     "--liquidity-level": String(Math.round(props.liquidityRatio * 100)) + "%",
     "--branch-color": branchColor,
   } as CSSProperties;
+  const complete = props.missionStep >= 4;
+  const fallbackMission = [
+    ["01 · SCOUT", "Walk to Northstar and scan the weak receivable."],
+    ["02 · RAID", "Enter the MVB Rift and release the failure chain."],
+    ["03 · COUNTERPLAY", "Commit one ledger-safe defense at the Action Forge."],
+    ["04 · CONTAIN", "Return to the MVB Rift and seal the breach."],
+  ][Math.min(props.missionStep, 3)];
 
   return (
     <div
@@ -157,11 +164,49 @@ function ContinuityWorld({
         </div>
       </div>
 
+        <section className="continuity-mission" aria-live="polite">
+          <span>{complete ? "DISTRICT SECURED" : fallbackMission[0]}</span>
+          <strong>{complete ? "Payroll runway secured" : fallbackMission[1]}</strong>
+          {props.missionStep === 0 && (
+            <button type="button" onClick={() => props.onSelect(props.receivables[0].id)}>
+              SCAN NORTHSTAR
+            </button>
+          )}
+          {(props.missionStep === 1 || props.missionStep === 3) && (
+            <button type="button" onClick={props.onLaunchRaid}>
+              {props.raidActive ? "SEAL THE RIFT" : "RELEASE THE RAID"}
+            </button>
+          )}
+          {props.missionStep === 2 && (
+            <div className="continuity-action-forge">
+              {props.actions.map((action) => (
+                <button
+                  key={action.id}
+                  type="button"
+                  onClick={() => props.onSimulateAction(action.id)}
+                  disabled={action.status === "simulated"}
+                >
+                  {action.title} · {action.impact}
+                </button>
+              ))}
+            </div>
+          )}
+          {complete && <button type="button" onClick={props.onReset}>REPLAY RAID</button>}
+          <button
+            className="continuity-oracle"
+            type="button"
+            onClick={props.onAskDirector}
+            disabled={props.directorLoading}
+          >
+            {props.directorLoading ? "ORACLE REASONING…" : "VISIT GPT ORACLE"}
+          </button>
+        </section>
+
       <div className="continuity-legend">
         <span><i className="legend-cash" /> cash / healthy</span>
         <span><i className="legend-watch" /> timing risk</span>
         <span><i className="legend-fail" /> failure path</span>
-        <strong>All branch, raid, timeline and negotiation controls remain available.</strong>
+        <strong>The same mission remains fully playable without WebGL.</strong>
       </div>
     </div>
   );

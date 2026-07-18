@@ -33,7 +33,7 @@ export function NodeDossier({
 }: {
   node: ReceivableNode;
   day: number;
-  onNegotiate: () => void;
+  onNegotiate?: () => void;
 }) {
   const overdue = Math.max(0, day - node.dueDay);
   return (
@@ -72,10 +72,12 @@ export function NodeDossier({
         <span>Evidence trail</span>
         <p>ERP invoice · signed acceptance · payer email · bank settlement history</p>
       </div>
-      <button className="button button--light button--full" type="button" onClick={onNegotiate}>
-        Open CFO negotiation
-        <span aria-hidden="true">↗</span>
-      </button>
+      {onNegotiate && (
+        <button className="button button--light button--full" type="button" onClick={onNegotiate}>
+          Open CFO negotiation
+          <span aria-hidden="true">↗</span>
+        </button>
+      )}
     </section>
   );
 }
@@ -137,7 +139,7 @@ export function ActionPack({
   onSimulate,
 }: {
   actions: ActionItem[];
-  onSimulate: (id: string) => void;
+  onSimulate?: (id: string) => void;
 }) {
   return (
     <section className="action-pack card-surface">
@@ -171,9 +173,11 @@ export function ActionPack({
               </div>
             </dl>
             <p className="guardrail">{action.guardrail}</p>
-            <button type="button" onClick={() => onSimulate(action.id)}>
-              Simulate on branch <span aria-hidden="true">→</span>
-            </button>
+            {onSimulate && (
+              <button type="button" onClick={() => onSimulate(action.id)}>
+                Simulate on branch <span aria-hidden="true">→</span>
+              </button>
+            )}
           </article>
         ))}
       </div>
@@ -188,7 +192,7 @@ export function AuditTable({
 }: {
   receivables: ReceivableNode[];
   selectedId: string;
-  onSelect: (id: string) => void;
+  onSelect?: (id: string) => void;
 }) {
   return (
     <section className="audit-table card-surface" aria-labelledby="audit-table-title">
@@ -217,9 +221,9 @@ export function AuditTable({
               <tr
                 key={item.id}
                 className={selectedId === item.id ? "is-selected" : ""}
-                onClick={() => onSelect(item.id)}
+                onClick={onSelect ? () => onSelect(item.id) : undefined}
               >
-                <td><button type="button">{item.id}</button></td>
+                <td>{onSelect ? <button type="button">{item.id}</button> : item.id}</td>
                 <td>{item.customer}</td>
                 <td>{usd.format(item.amount)}</td>
                 <td>Day {item.dueDay}</td>

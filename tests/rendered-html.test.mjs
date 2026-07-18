@@ -40,8 +40,12 @@ test("server-renders the complete Treasury Raid experience", async () => {
   assert.match(html, /Switch between light and dark color themes/);
   assert.match(html, /RAID PROTOCOL/);
   assert.match(html, /Break the runway/);
-  assert.match(html, /NEW GUIDED MISSION/);
-  assert.match(html, /Stop the Day 28 payroll breach/);
+  assert.match(html, /OPEN-WORLD TREASURY MISSION/);
+  assert.match(html, /Enter Treasury District as the crisis controller/);
+  assert.match(html, /PLAYABLE TREASURY DISTRICT/);
+  assert.match(html, /WASD MOVE/);
+  assert.match(html, /SCAN NORTHSTAR/);
+  assert.match(html, /same mission remains fully playable without WebGL/);
   assert.match(html, /Designed &amp; built by/);
   assert.match(html, /https:\/\/github\.com\/6ZLeo/);
   assert.match(html, /MINIMUM VIABLE BANKRUPTCY/);

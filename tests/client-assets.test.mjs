@@ -43,6 +43,10 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
     new URL("../app/components/SafeTreasuryWorld.tsx", import.meta.url),
     "utf8",
   );
+  const openWorld = await readFile(
+    new URL("../app/components/TreasuryWorld.tsx", import.meta.url),
+    "utf8",
+  );
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
   const styles = await readFile(
     new URL("../app/treasury-world.css", import.meta.url),
@@ -64,6 +68,15 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
   assert.match(source, /const missionSteps/);
   assert.match(source, /function startGuidedRaid/);
   assert.match(source, /setMissionStep/);
-  assert.match(styles, /\.mission-hud/);
+  assert.match(openWorld, /VoxelAvatar/);
+  assert.match(openWorld, /keydown/);
+  assert.match(openWorld, /WASD MOVE · SHIFT SPRINT · E INTERACT/);
+  assert.match(openWorld, /world-interact-prompt/);
+  assert.match(openWorld, /Action Forge countermeasures/);
+  assert.match(openWorld, /GPT-5\.6 Oracle/);
+  assert.match(safeWorld, /SCAN NORTHSTAR/);
+  assert.match(safeWorld, /RELEASE THE RAID/);
+  assert.match(styles, /\.open-world-hud/);
+  assert.match(styles, /\.world-controls/);
   assert.match(styles, /Legibility floor/);
 });

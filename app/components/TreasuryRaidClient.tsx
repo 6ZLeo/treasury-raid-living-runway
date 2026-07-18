@@ -11,8 +11,6 @@ import {
   ActionPack,
   AttackCertificate,
   AuditTable,
-  BranchLegend,
-  NodeDossier,
   type ActionItem,
   type AttackStep,
 } from "./WorldPanels";
@@ -364,14 +362,16 @@ function MissionHud({
   );
 }
 
+// Retained as source-compatible report primitives while the playable flow lives in-world.
+void Timeline;
+void MissionHud;
+
 function RaidDirector({
   response,
   loading,
-  onRun,
 }: {
   response: RaidResponse | null;
   loading: boolean;
-  onRun: () => void;
 }) {
   return (
     <section className="raid-director card-surface">
@@ -389,9 +389,9 @@ function RaidDirector({
             The model receives ledger-authoritative metrics, not raw permission to invent or
             move money. It returns a structured causal brief and bounded actions.
           </p>
-          <button className="button button--coral" type="button" onClick={onRun} disabled={loading}>
-            {loading ? "Reasoning across the twin…" : "Ask the Raid Director"}
-          </button>
+          <span className="director-world-status">
+            {loading ? "ORACLE REASONING…" : "VISIT THE GPT ORACLE IN TREASURY DISTRICT"}
+          </span>
         </div>
       ) : (
         <div className="director-brief">
@@ -414,7 +414,7 @@ function RaidDirector({
           </blockquote>
           <div className="director-footer">
             <p>{response.brief.newWeakestPoint}</p>
-            <button type="button" onClick={onRun} disabled={loading}>Re-run ↻</button>
+            <span className="director-world-status">Return to the Oracle to re-run</span>
           </div>
         </div>
       )}
@@ -499,7 +499,7 @@ export function TreasuryRaidClient() {
   const [branch, setBranch] = useState<WorldBranch>("baseline");
   const [day, setDay] = useState(12);
   const [raidActive, setRaidActive] = useState(false);
-  const [gameStarted, setGameStarted] = useState(false);
+  const [gameStarted, setGameStarted] = useState(true);
   const [missionStep, setMissionStep] = useState(0);
   const [selectedId, setSelectedId] = useState(initialReceivables[0].id);
   const [receivables, setReceivables] = useState(initialReceivables);
@@ -575,9 +575,8 @@ export function TreasuryRaidClient() {
     setReceivables(initialReceivables);
     setActions(initialActions);
     setResponse(null);
-    setNegotiating(false);
     window.requestAnimationFrame(() => {
-      document.getElementById("mission")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("twin")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
@@ -593,9 +592,6 @@ export function TreasuryRaidClient() {
 
   async function runDirector() {
     setLoading(true);
-    setRaidActive(true);
-    if (gameStarted) setMissionStep((current) => Math.max(current, 2));
-    setDay((value) => Math.max(value, 21));
     try {
       const request = await fetch("/api/raid", {
         method: "POST",
@@ -684,6 +680,8 @@ export function TreasuryRaidClient() {
     }
   }
 
+  void scoutDay;
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -731,28 +729,15 @@ export function TreasuryRaidClient() {
         </div>
         <div className="hero-controls">
           <button className="mission-launcher" type="button" onClick={startGuidedRaid}>
-            <span>NEW GUIDED MISSION</span>
-            <strong>Stop the Day 28 payroll breach</strong>
-            <small>4 moves · approximately 4 minutes</small>
-            <i aria-hidden="true">START →</i>
+            <span>OPEN-WORLD TREASURY MISSION</span>
+            <strong>Enter Treasury District as the crisis controller</strong>
+            <small>Walk · discover · raid · forge · contain</small>
+            <i aria-hidden="true">ENTER →</i>
           </button>
-          <div className="branch-switcher" role="group" aria-label="Simulation branch">
-            {(Object.keys(profiles) as WorldBranch[]).map((id) => (
-              <button
-                type="button"
-                key={id}
-                className={branch === id ? "is-active" : ""}
-                onClick={() => {
-                  setBranch(id);
-                  setResponse(null);
-                }}
-              >
-                <span>{profiles[id].label}</span>
-                <small>{id === "baseline" ? "LIVE" : "BRANCH"}</small>
-              </button>
-            ))}
-          </div>
-          <BranchLegend branch={branch} />
+          <p className="hero-control-note">
+            Every decision now lives inside the district. Use WASD to move, Shift to sprint and
+            E to interact; touch controls appear inside the world on smaller screens.
+          </p>
         </div>
       </section>
 
@@ -788,100 +773,51 @@ export function TreasuryRaidClient() {
           </li>
         </ol>
         <button className="play-loop-cta" type="button" onClick={startGuidedRaid}>
-          ENTER WAR ROOM <span aria-hidden="true">↓</span>
+          ENTER TREASURY DISTRICT <span aria-hidden="true">↓</span>
         </button>
       </section>
 
-      {gameStarted && (
-        <MissionHud
-          step={missionStep}
-          score={score}
-          commandPoints={commandPoints}
-          threat={threat}
-          onReset={startGuidedRaid}
-        />
-      )}
-
-      <section className="metric-ribbon" aria-label="Treasury metrics">
-        <MetricCard
-          label="REACHABLE LIQUIDITY"
-          value={usd.format(availableLiquidity)}
-          detail="settled + eligible, no double count"
-          tone="aqua"
-        />
-        <MetricCard
-          label="91-DAY SURVIVAL"
-          value={String((survival * 100).toFixed(1)) + "%"}
-          detail="2,000 correlated paths"
-          tone="blue"
-        />
-        <MetricCard
-          label="COVENANT HEADROOM"
-          value={String(Math.round(headroom * 100)) + "%"}
-          detail="versioned minimum-liquidity test"
-          tone={headroom < 0 ? "coral" : "gold"}
-        />
-        <MetricCard
-          label="RESILIENCE DISTANCE"
-          value={profile.distance.toFixed(1)}
-          detail="shock budget to first hard failure"
-          tone={profile.distance < 2 ? "coral" : "aqua"}
-        />
-      </section>
-
       <section className="twin-section" id="twin">
-        <Timeline day={day} onChange={scoutDay} />
-        <div className="twin-layout">
-          <div
-            className={
-              "world-frame " +
-              (gameStarted && (missionStep === 0 || missionStep === 1 || missionStep === 3)
-                ? "is-mission-target"
-                : "")
-            }
-          >
-            <div className="world-toolbar">
-              <span><i /> SEMANTIC 3D TWIN</span>
-              <div>
-                <button
-                  type="button"
-                  className={
-                    (raidActive ? "is-active " : "") +
-                    (gameStarted && (missionStep === 1 || missionStep === 3)
-                      ? "is-guided-target"
-                      : "")
-                  }
-                  onClick={launchRaid}
-                >
-                  {raidActive ? "Contain raid" : "Launch MVB raid"}
-                </button>
-              </div>
-            </div>
-            {gameStarted && missionStep < 4 && (
-              <div className="world-mission-prompt">
-                <span>NEXT MOVE</span>
-                <strong>{missionSteps[missionStep].instruction}</strong>
-              </div>
-            )}
-            <SafeTreasuryWorld
-              receivables={receivables}
-              selectedId={selectedId}
-              onSelect={scoutNode}
-              day={day}
-              branch={branch}
-              raidActive={raidActive}
-              liquidityRatio={liquidityRatio}
-              covenantHeadroomRatio={Math.max(0.03, headroom)}
-            />
-            <div className="world-legend">
-              <span><i className="legend-cash" /> cash / healthy</span>
-              <span><i className="legend-watch" /> timing risk</span>
-              <span><i className="legend-fail" /> failure path</span>
-            </div>
+        <div className="world-frame world-frame--open">
+          <div className="world-toolbar">
+            <span><i /> PLAYABLE TREASURY DISTRICT</span>
+            <div><strong>WASD MOVE · SHIFT SPRINT · E INTERACT</strong></div>
           </div>
-          <NodeDossier node={selected} day={day} onNegotiate={() => setNegotiating(true)} />
+          <SafeTreasuryWorld
+            receivables={receivables}
+            selectedId={selectedId}
+            onSelect={scoutNode}
+            day={day}
+            branch={branch}
+            raidActive={raidActive}
+            liquidityRatio={liquidityRatio}
+            covenantHeadroomRatio={Math.max(0.03, headroom)}
+            missionStep={missionStep}
+            score={score}
+            commandPoints={commandPoints}
+            threat={threat}
+            actions={actions}
+            onLaunchRaid={launchRaid}
+            onSimulateAction={simulateAction}
+            onAskDirector={runDirector}
+            onReset={startGuidedRaid}
+            directorLoading={loading}
+            directorHeadline={response?.brief.headline}
+          />
         </div>
       </section>
+
+      <section className="metric-ribbon" aria-label="Treasury metrics">
+        <MetricCard label="REACHABLE LIQUIDITY" value={usd.format(availableLiquidity)} detail="settled + eligible, no double count" tone="aqua" />
+        <MetricCard label="91-DAY SURVIVAL" value={String((survival * 100).toFixed(1)) + "%"} detail="2,000 correlated paths" tone="blue" />
+        <MetricCard label="COVENANT HEADROOM" value={String(Math.round(headroom * 100)) + "%"} detail="versioned minimum-liquidity test" tone={headroom < 0 ? "coral" : "gold"} />
+        <MetricCard label="RESILIENCE DISTANCE" value={profile.distance.toFixed(1)} detail="shock budget to first hard failure" tone={profile.distance < 2 ? "coral" : "aqua"} />
+      </section>
+
+      <div className="after-action-heading">
+        <span>READ-ONLY AFTER-ACTION REPORT</span>
+        <strong>Every operation happens in the district above; the evidence below is the audit trail.</strong>
+      </div>
 
       <section className="attack-grid" id="attack">
         <AttackCertificate
@@ -890,11 +826,11 @@ export function TreasuryRaidClient() {
           distance={profile.distance}
           failureDay={failureDay}
         />
-        <RaidDirector response={response} loading={loading} onRun={runDirector} />
+        <RaidDirector response={response} loading={loading} />
       </section>
 
-      <div id="actions" className={gameStarted && missionStep === 2 ? "is-mission-target" : ""}>
-        <ActionPack actions={actions} onSimulate={simulateAction} />
+      <div id="actions">
+        <ActionPack actions={actions} />
       </div>
 
       <section className="model-strip">
@@ -920,7 +856,7 @@ export function TreasuryRaidClient() {
       </section>
 
       <div id="audit">
-        <AuditTable receivables={receivables} selectedId={selectedId} onSelect={scoutNode} />
+        <AuditTable receivables={receivables} selectedId={selectedId} />
       </div>
 
       <footer>
