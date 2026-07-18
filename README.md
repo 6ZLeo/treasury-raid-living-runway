@@ -56,6 +56,8 @@ The seeded demo finds this shortest verified chain:
 - Semantic low-poly 3D treasury city with clickable receivable towers.
 - Always-available 2D continuity twin with WebGL capability detection, renderer
   deadline, context-loss recovery and manual 3D retry.
+- Four-step Scout → Raid → Counterplay → Win onboarding loop.
+- Legibility-first light theme with a persistent dark war-room alternative.
 - Timeline scrubber tied to deterministic daily engine state.
 - Baseline, fortified and efficient immutable branches.
 - Minimum Viable Bankruptcy attack certificate.

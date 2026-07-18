@@ -36,6 +36,10 @@ test("server-renders the complete Treasury Raid experience", async () => {
   assert.match(html, /TREASURY RAID/);
   assert.match(html, /Find the smallest chain/);
   assert.match(html, /ENGINE AUTHORITATIVE/);
+  assert.match(html, /data-theme="light"/);
+  assert.match(html, /Switch between light and dark color themes/);
+  assert.match(html, /RAID PROTOCOL/);
+  assert.match(html, /Break the runway/);
   assert.match(html, /MINIMUM VIABLE BANKRUPTCY/);
   assert.match(html, /2D AUDIT MODE/);
   assert.match(html, /3D CAPABILITY CHECK/);

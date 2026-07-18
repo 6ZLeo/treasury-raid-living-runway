@@ -43,6 +43,11 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
     new URL("../app/components/SafeTreasuryWorld.tsx", import.meta.url),
     "utf8",
   );
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const styles = await readFile(
+    new URL("../app/treasury-world.css", import.meta.url),
+    "utf8",
+  );
 
   assert.doesNotMatch(source, /from\s+["']next\/dynamic["']/);
   assert.doesNotMatch(source, /Materializing ledger geometry/);
@@ -51,4 +56,9 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
   assert.match(safeWorld, /Retry 3D/);
   assert.match(safeWorld, /supportsWebGL/);
   assert.match(safeWorld, /webglcontextlost|did not become ready in time/);
+  assert.match(source, /treasury-raid-theme/);
+  assert.match(layout, /data-theme="light"/);
+  assert.match(layout, /localStorage\.getItem\('treasury-raid-theme'\)/);
+  assert.match(styles, /:root\[data-theme="dark"\]/);
+  assert.match(styles, /\.theme-toggle/);
 });

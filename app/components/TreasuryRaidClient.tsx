@@ -522,6 +522,17 @@ export function TreasuryRaidClient() {
     setNegotiating(false);
   }
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem("treasury-raid-theme", nextTheme);
+    } catch {
+      // The theme still switches when browser storage is unavailable.
+    }
+  }
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -533,14 +544,28 @@ export function TreasuryRaidClient() {
           </span>
         </a>
         <nav aria-label="Primary">
+          <a href="#play">How to play</a>
           <a href="#twin">Twin</a>
           <a href="#attack">Attack lab</a>
           <a href="#actions">Action pack</a>
           <a href="#audit">Audit</a>
         </nav>
-        <div className="system-status">
-          <span><i /> ENGINE AUTHORITATIVE</span>
-          <small>RUN TR-91-A7F2</small>
+        <div className="topbar-actions">
+          <div className="system-status">
+            <span><i /> ENGINE AUTHORITATIVE</span>
+            <small>RUN TR-91-A7F2</small>
+          </div>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Switch between light and dark color themes"
+            title="Switch color theme"
+          >
+            <span className="theme-toggle-glyph" aria-hidden="true"><i /></span>
+            <span className="theme-label theme-label--light">LIGHT</span>
+            <span className="theme-label theme-label--dark">DARK</span>
+          </button>
         </div>
       </header>
 
@@ -572,6 +597,42 @@ export function TreasuryRaidClient() {
           </div>
           <BranchLegend branch={branch} />
         </div>
+      </section>
+
+      <section className="play-loop" id="play" aria-labelledby="play-loop-title">
+        <div className="play-loop-intro">
+          <span>RAID PROTOCOL</span>
+          <h2 id="play-loop-title">Break the runway. Then beat your own attack.</h2>
+          <p>
+            Your score is not points. It is survival probability, covenant air and the smallest
+            shock budget still capable of causing a hard failure.
+          </p>
+        </div>
+        <ol>
+          <li>
+            <span>01 · SCOUT</span>
+            <strong>Read the battlefield</strong>
+            <p>Scrub 91 days and inspect contract towers for timing and evidence risk.</p>
+          </li>
+          <li>
+            <span>02 · RAID</span>
+            <strong>Release the adversary</strong>
+            <p>Launch MVB to reveal the smallest verified chain that can break payroll.</p>
+          </li>
+          <li>
+            <span>03 · COUNTERPLAY</span>
+            <strong>Spend optionality</strong>
+            <p>Negotiate, draw or defer on a fortified branch without corrupting the ledger.</p>
+          </li>
+          <li>
+            <span>04 · WIN</span>
+            <strong>Erase the certificate</strong>
+            <p>Contain failure while improving survival, headroom and resilience distance.</p>
+          </li>
+        </ol>
+        <a className="play-loop-cta" href="#twin">
+          ENTER WAR ROOM <span aria-hidden="true">↓</span>
+        </a>
       </section>
 
       <section className="metric-ribbon" aria-label="Treasury metrics">

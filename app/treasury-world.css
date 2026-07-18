@@ -142,10 +142,84 @@ input:focus-visible {
 }
 
 .system-status {
-  justify-self: end;
   display: grid;
   text-align: right;
   gap: 5px;
+}
+
+.topbar-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.theme-toggle {
+  position: relative;
+  min-width: 88px;
+  height: 38px;
+  padding: 0 13px 0 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  background: var(--ink-2);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--aqua);
+}
+
+.theme-toggle-glyph {
+  position: absolute;
+  left: 9px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--aqua);
+  border-radius: 50%;
+}
+
+.theme-toggle-glyph::before,
+.theme-toggle-glyph::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--aqua);
+  border-radius: 50%;
+}
+
+.theme-toggle-glyph::after {
+  inset: 8px;
+  background: var(--aqua);
+}
+
+.theme-toggle-glyph i {
+  position: absolute;
+  inset: -4px;
+  border-top: 1px solid var(--aqua);
+  border-bottom: 1px solid var(--aqua);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.theme-label {
+  font: 650 8px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.12em;
+}
+
+.theme-label--dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-label--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-label--dark {
+  display: inline;
 }
 
 .system-status span {
@@ -216,6 +290,97 @@ input:focus-visible {
 
 .hero-controls {
   padding-bottom: 8px;
+}
+
+.play-loop {
+  max-width: 1366px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 2.5fr) auto;
+  align-items: stretch;
+  gap: 24px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+.play-loop-intro {
+  padding: 5px 4px;
+}
+
+.play-loop-intro > span,
+.play-loop li > span {
+  color: var(--aqua);
+  font: 650 8px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.13em;
+}
+
+.play-loop-intro h2 {
+  margin: 10px 0 0;
+  font-size: clamp(19px, 1.7vw, 25px);
+  font-weight: 540;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.play-loop-intro p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.play-loop ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.play-loop li {
+  min-width: 0;
+  padding: 18px 16px;
+}
+
+.play-loop li + li {
+  border-left: 1px solid var(--line);
+}
+
+.play-loop li strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.play-loop li p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.play-loop-cta {
+  min-width: 118px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  text-decoration: none;
+  font: 650 8px/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.play-loop-cta span {
+  color: var(--aqua);
+  font-size: 14px;
 }
 
 .branch-switcher {
@@ -1976,6 +2141,16 @@ footer > span {
     gap: 46px;
   }
 
+  .play-loop {
+    margin-left: 22px;
+    margin-right: 22px;
+    grid-template-columns: 1fr;
+  }
+
+  .play-loop-cta {
+    min-height: 48px;
+  }
+
   .metric-ribbon {
     grid-template-columns: 1fr 1fr;
   }
@@ -2020,6 +2195,14 @@ footer > span {
     font-size: 7px;
   }
 
+  .topbar-actions {
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    min-width: 82px;
+  }
+
   .hero {
     padding-left: 18px;
     padding-right: 18px;
@@ -2027,6 +2210,24 @@ footer > span {
 
   .hero h1 br {
     display: none;
+  }
+
+  .play-loop {
+    margin-left: 18px;
+    margin-right: 18px;
+    padding: 18px;
+  }
+
+  .play-loop ol {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .play-loop li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .play-loop li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 
   .hero-controls {
@@ -2185,12 +2386,30 @@ footer > span {
     display: none;
   }
 
+  .theme-toggle {
+    min-width: 78px;
+    height: 36px;
+  }
+
   .hero {
     padding-top: 54px;
   }
 
   .hero h1 {
     font-size: 43px;
+  }
+
+  .play-loop ol {
+    grid-template-columns: 1fr;
+  }
+
+  .play-loop li + li,
+  .play-loop li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .play-loop li:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
   }
 
   .timeline {
@@ -2296,4 +2515,215 @@ footer > span {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Theme system: light is the legibility-first default; dark preserves the war-room view. */
+:root {
+  --ink: #f3f6f4;
+  --ink-2: #ffffff;
+  --ink-3: #e5ece8;
+  --line: rgba(24, 57, 62, 0.18);
+  --paper: #10272e;
+  --paper-soft: #30494f;
+  --muted: #5d7377;
+  --aqua: #007b72;
+  --blue: #3159b7;
+  --coral: #c74635;
+  --gold: #795b00;
+  --shadow: 0 18px 52px rgba(37, 67, 70, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --ink: #08151b;
+  --ink-2: #0d222b;
+  --ink-3: #15323d;
+  --line: rgba(165, 207, 204, 0.18);
+  --paper: #f2eee5;
+  --paper-soft: #ded8cb;
+  --muted: #8ca3a5;
+  --aqua: #5ee6d5;
+  --blue: #88a8ff;
+  --coral: #ff7a68;
+  --gold: #dfbf6b;
+  --shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(0, 123, 114, 0.09), transparent 30rem),
+    linear-gradient(180deg, #f8faf8 0%, #f1f5f2 46%, #f7f8f5 100%);
+}
+
+:root[data-theme="light"] .topbar {
+  background: rgba(250, 252, 250, 0.92);
+  box-shadow: 0 12px 32px rgba(31, 62, 66, 0.07);
+}
+
+:root[data-theme="light"] .topbar nav a {
+  color: #405b61;
+}
+
+:root[data-theme="light"] .system-status small,
+:root[data-theme="light"] .hero-copy > p,
+:root[data-theme="light"] .branch-switcher button,
+:root[data-theme="light"] .branch-legend,
+:root[data-theme="light"] .metric-label,
+:root[data-theme="light"] .timeline-head,
+:root[data-theme="light"] .event-pin small,
+:root[data-theme="light"] .shadow-tail p,
+:root[data-theme="light"] .dossier-heading p,
+:root[data-theme="light"] .dossier-grid dt,
+:root[data-theme="light"] .action-card dt,
+:root[data-theme="light"] .evidence-box span,
+:root[data-theme="light"] .resilience-orb small,
+:root[data-theme="light"] .attack-chain p,
+:root[data-theme="light"] .chain-meta small,
+:root[data-theme="light"] .director-status,
+:root[data-theme="light"] .brief-source small,
+:root[data-theme="light"] .director-footer p,
+:root[data-theme="light"] .action-state,
+:root[data-theme="light"] .guardrail,
+:root[data-theme="light"] .model-strip div span,
+:root[data-theme="light"] .table-count,
+:root[data-theme="light"] .audit-table th,
+:root[data-theme="light"] footer,
+:root[data-theme="light"] .modal-close,
+:root[data-theme="light"] .offer-grid legend,
+:root[data-theme="light"] .offer-grid span,
+:root[data-theme="light"] .negotiation-impact p {
+  color: #536c71;
+}
+
+:root[data-theme="light"] .branch-switcher button small,
+:root[data-theme="light"] .metric-card > span,
+:root[data-theme="light"] .evidence-box p,
+:root[data-theme="light"] .certificate-proof small,
+:root[data-theme="light"] .director-empty p {
+  color: #647a7e;
+}
+
+:root[data-theme="light"] .branch-switcher,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .timeline,
+:root[data-theme="light"] .model-strip {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+:root[data-theme="light"] .branch-switcher {
+  box-shadow: inset 0 0 0 1px rgba(16, 39, 46, 0.02);
+}
+
+:root[data-theme="light"] .branch-switcher button.is-active {
+  color: #ffffff;
+  background: #16323a;
+}
+
+:root[data-theme="light"] .branch-switcher button.is-active small {
+  color: #b8d0d0;
+}
+
+:root[data-theme="light"] .timeline input[type="range"] {
+  background: linear-gradient(90deg, var(--aqua), #bfd0cc);
+}
+
+:root[data-theme="light"] .timeline input[type="range"]::-webkit-slider-thumb {
+  border-color: #ffffff;
+  background: #153139;
+}
+
+:root[data-theme="light"] .shadow-tail > span {
+  background: repeating-linear-gradient(90deg, #8ca09d 0 4px, transparent 4px 8px);
+}
+
+:root[data-theme="light"] .card-surface {
+  background: linear-gradient(145deg, #ffffff, #f7faf8);
+}
+
+:root[data-theme="light"] .dossier {
+  box-shadow: -24px 0 54px rgba(36, 65, 68, 0.09);
+}
+
+:root[data-theme="light"] .dossier-grid dd,
+:root[data-theme="light"] .chain-meta,
+:root[data-theme="light"] .action-card dd,
+:root[data-theme="light"] .model-strip div strong,
+:root[data-theme="light"] .audit-table td,
+:root[data-theme="light"] .npc-message,
+:root[data-theme="light"] .director-brief li,
+:root[data-theme="light"] .director-brief blockquote,
+:root[data-theme="light"] .certificate-summary {
+  color: #2f494f;
+}
+
+:root[data-theme="light"] .probability-track {
+  background: #d5e0dc;
+}
+
+:root[data-theme="light"] .evidence-box,
+:root[data-theme="light"] .negotiation-impact {
+  border-color: #a9bbb7;
+  background: #eef4f1;
+}
+
+:root[data-theme="light"] .attack-certificate.is-active {
+  background:
+    radial-gradient(circle at 95% 0%, rgba(199, 70, 53, 0.12), transparent 18rem),
+    linear-gradient(145deg, #fff8f6, #ffffff);
+}
+
+:root[data-theme="light"] .certificate-proof {
+  background: #fff1ed;
+}
+
+:root[data-theme="light"] .director-brief blockquote,
+:root[data-theme="light"] .npc-message {
+  background: #f8f3e4;
+}
+
+:root[data-theme="light"] .action-card {
+  background: rgba(235, 242, 238, 0.56);
+}
+
+:root[data-theme="light"] .audit-table tbody tr:hover,
+:root[data-theme="light"] .audit-table tbody tr.is-selected,
+:root[data-theme="light"] .offer-grid label.is-selected {
+  background: rgba(0, 123, 114, 0.07);
+}
+
+:root[data-theme="light"] .audit-table td {
+  border-bottom-color: rgba(24, 57, 62, 0.1);
+}
+
+:root[data-theme="light"] .model-strip > i {
+  background: #9cb0ad;
+}
+
+:root[data-theme="light"] .model-strip > i::after {
+  border-left-color: #9cb0ad;
+}
+
+:root[data-theme="light"] .modal-backdrop {
+  background: rgba(17, 35, 40, 0.58);
+}
+
+:root[data-theme="light"] .negotiation-modal {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 123, 114, 0.09), transparent 18rem),
+    #ffffff;
+  box-shadow: 0 40px 120px rgba(22, 43, 48, 0.28);
+}
+
+/* The embedded treasury city remains a high-contrast night map in either shell theme. */
+:root[data-theme="light"] .world-frame {
+  --ink: #08151b;
+  --ink-2: #0d222b;
+  --ink-3: #15323d;
+  --line: rgba(165, 207, 204, 0.18);
+  --paper: #f2eee5;
+  --paper-soft: #ded8cb;
+  --muted: #8ca3a5;
+  --aqua: #5ee6d5;
+  --blue: #88a8ff;
+  --coral: #ff7a68;
+  --gold: #dfbf6b;
 }

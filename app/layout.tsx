@@ -53,7 +53,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('treasury-raid-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}",
+          }}
+        />
+      </head>
       <body className={geistSans.variable + " " + geistMono.variable}>
         {children}
       </body>
