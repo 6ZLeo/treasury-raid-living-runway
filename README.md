@@ -1,98 +1,99 @@
-# vinext-starter
+# Treasury Raid: The Living Runway
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+**Let AI bankrupt your digital twin—before reality bankrupts your company.**
 
-## Prerequisites
+Treasury Raid is a playable, adversarial corporate-liquidity digital twin built
+for OpenAI Build Week. It turns a 91-day event ledger into a semantic 3D treasury
+city, searches for the smallest plausible shock chain that creates a hard
+failure, and lets the player negotiate and simulate bounded countermeasures.
 
-- Node.js `>=22.13.0`
+This is not a 13-week spreadsheet wrapped in game graphics. The core product
+loop is:
 
-## Quick Start
+1. Reconstruct a timestamped, double-entry liquidity state.
+2. Simulate correlated settlement, collection, reserve and funding uncertainty.
+3. Search for a deletion-minimal attack vector.
+4. Explain the causal chain with GPT-5.6 without allowing the model to alter
+   balances, journals, settlements or covenant results.
+5. Play counterfactual branches and turn the winning branch into an action pack.
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+## Live product
 
-This starter does not use `wrangler.jsonc`.
+[Open the private Treasury Raid deployment](https://treasury-raid-living-runway.zleo666666.chatgpt.site)
 
-## Included Shape
+The Raid Director works in deterministic fallback mode when OPENAI_API_KEY is
+absent. Configure the key and optionally OPENAI_MODEL to enable live structured
+GPT-5.6 reasoning. The default model is gpt-5.6-sol.
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+## Financial kernel
 
-## Workspace Auth Headers
+- Integer minor-unit money and explicit-offset timestamps.
+- Entity × currency double-entry balance constraints.
+- Restricted cash, release dates, use-of-funds and overdraft floors.
+- Deterministic settlement priority and chained audit checksums.
+- Borrowing-base and facility availability with commitment, LC, reserves,
+  conditions precedent, representations, maturity and default blocks.
+- Six disclosed covenant evaluators with explicit denominator policies.
+- No cross-entity or cross-currency cash netting.
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
+## Risk and reverse-stress engine
 
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
+- 91-day primary horizon plus a day 92–365 shadow tail.
+- Seeded correlated Monte Carlo paths with survival, quantiles, covenant-freeze
+  probability and expected shortfall.
+- Minimum Viable Bankruptcy exhaustive search over a disclosed finite attack
+  space.
+- Deletion tests proving every active lever is necessary for the target breach.
 
-Treat the full name as optional and fall back to email when it is absent:
+The seeded demo finds this shortest verified chain:
 
-```tsx
-import { headers } from "next/headers";
+> Northstar settles 12 days late → processor reserve rises by $180K → the
+> covenant test advances two days → borrowing availability freezes → payroll is
+> short by $180K on day 28.
 
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
+## Product surfaces
 
-  const displayName = fullName ?? email;
-  // ...
-}
-```
+- Semantic low-poly 3D treasury city with clickable receivable towers.
+- Timeline scrubber tied to deterministic daily engine state.
+- Baseline, fortified and efficient immutable branches.
+- Minimum Viable Bankruptcy attack certificate.
+- Counterparty CFO negotiation encounter.
+- GPT-5.6 Raid Director with strict structured output.
+- Action pack with owner, deadline, cash impact, dependency and guardrail.
+- Accessible 2D evidence register.
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+## Run locally
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+Requires Node.js 22.13 or newer.
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+    npm install
+    npm run dev
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+Validation:
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+    npm test
+    npm run lint
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+npm test executes the financial ledger and covenant tests, risk/MVB tests,
+the production build, server-rendered experience checks and the Raid Director
+fallback contract.
 
-## Useful Commands
+## Design and theory
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+- [Financial twin design](docs/treasury_raid_financial_twin_design.md)
+- [Data dictionary and factor coverage](docs/treasury_raid_data_dictionary.md)
+- [Build plan and acceptance gates](docs/treasury_raid_build_plan.md)
+- [Theory-consistency and completeness audit](docs/treasury_raid_design_audit.md)
 
-## Learn More
+The design draws on liquidity-at-risk, working-capital mechanics,
+borrowing-base lending, covenant slack, structural credit default logic,
+reverse stress testing, real options, robust optimization and evidence-aware
+decision support. Definitions are versioned because actual loan documents and
+entity restrictions override generic industry conventions.
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+## AI boundary
+
+GPT-5.6 is the Raid Director, NPC negotiator and action author. The deterministic
+engine remains authoritative for money, accounting identities, contract
+eligibility, settlement, covenant evaluation and failure. Tool inputs use strict
+schemas; proposals are never represented as executed cash.
