@@ -447,10 +447,11 @@ function ObjectiveBeacon({ target, complete }: { target: LandmarkId; complete: b
 }
 
 function WorldScene(props: TreasuryWorldProps) {
-  const player = useRef(new Vector3(-5.35, 0, -1.55));
+  const player = useRef(new Vector3(-5.35, 0, -1.7));
   const playerGroup = useRef<Group>(null);
   const heldKeys = useRef(new Set<string>());
   const activeLandmark = useRef<LandmarkId | null>(null);
+  const nearbyLandmark = useRef<LandmarkId | null>(null);
   const interactRef = useRef<() => void>(() => undefined);
   const [nearby, setNearby] = useState<LandmarkId | null>(null);
   const [moving, setMoving] = useState(false);
@@ -484,7 +485,10 @@ function WorldScene(props: TreasuryWorldProps) {
       }
     });
     activeLandmark.current = closest;
-    setNearby((current) => (current === closest ? current : closest));
+    if (nearbyLandmark.current !== closest) {
+      nearbyLandmark.current = closest;
+      setNearby(closest);
+    }
   }, []);
 
   const interact = useCallback(() => {
@@ -656,7 +660,7 @@ function WorldScene(props: TreasuryWorldProps) {
         transparent
         opacity={props.raidActive ? 0.9 : 0.42}
       />
-      <group ref={playerGroup} position={[-5.35, 0, -1.55]}>
+      <group ref={playerGroup} position={[-5.35, 0, -1.7]}>
         <VoxelAvatar moving={moving} />
         {promptLabel && (
           <Html center position={[0, 2.65, 0]} distanceFactor={8}>
