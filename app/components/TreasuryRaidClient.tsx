@@ -1,12 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import type { RaidBrief } from "@/lib/agent-tools";
 import { DEMO_COMPANY } from "@/lib/demo-data";
 import { scenarioFromAttackVector } from "@/lib/mvb";
 import { simulatePath } from "@/lib/simulation";
 import type { ReceivableNode, WorldBranch } from "./TreasuryWorld";
+import { SafeTreasuryWorld } from "./SafeTreasuryWorld";
 import {
   ActionPack,
   AttackCertificate,
@@ -16,19 +16,6 @@ import {
   type ActionItem,
   type AttackStep,
 } from "./WorldPanels";
-
-const TreasuryWorld = dynamic(
-  () => import("./TreasuryWorld").then((module) => module.TreasuryWorld),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="world-loading">
-        <span />
-        <p>Materializing ledger geometry…</p>
-      </div>
-    ),
-  },
-);
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -626,7 +613,7 @@ export function TreasuryRaidClient() {
                 </button>
               </div>
             </div>
-            <TreasuryWorld
+            <SafeTreasuryWorld
               receivables={receivables}
               selectedId={selectedId}
               onSelect={setSelectedId}

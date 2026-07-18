@@ -10,7 +10,7 @@
     "build": "vinext build",
     "start": "vinext start",
     "test:financial": "node --import tsx --test tests/financial-kernel.test.mjs tests/risk-engine.test.mjs",
-    "test": "npm run test:financial && npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "npm run test:financial && npm run build && node --test tests/rendered-html.test.mjs tests/client-assets.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {

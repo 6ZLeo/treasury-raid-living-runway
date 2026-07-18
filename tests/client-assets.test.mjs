@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { access, readFile, readdir } from "node:fs/promises";
+import test from "node:test";
+
+const clientAssets = new URL("../dist/client/assets/", import.meta.url);
+
+async function javascriptAssets() {
+  return (await readdir(clientAssets)).filter((name) => name.endsWith(".js"));
+}
+
+test("every emitted client-side module dependency exists in the deployment bundle", async () => {
+  const assets = await javascriptAssets();
+  assert.ok(assets.length >= 4, "expected the vinext client runtime and product modules");
+
+  for (const asset of assets) {
+    const source = await readFile(new URL(asset, clientAssets), "utf8");
+    const references = new Set();
+    const patterns = [
+      /from\s*["']\.\/([^"']+\.js)["']/g,
+      /import\(\s*["']\.\/([^"']+\.js)["']\s*\)/g,
+      /["']assets\/([^"']+\.js)["']/g,
+    ];
+
+    for (const pattern of patterns) {
+      for (const match of source.matchAll(pattern)) references.add(match[1]);
+    }
+
+    for (const reference of references) {
+      await assert.doesNotReject(
+        access(new URL(reference, clientAssets)),
+        asset + " references a missing deployment asset: " + reference,
+      );
+    }
+  }
+});
+
+test("the treasury world is not hidden behind a next/dynamic loading boundary", async () => {
+  const source = await readFile(
+    new URL("../app/components/TreasuryRaidClient.tsx", import.meta.url),
+    "utf8",
+  );
+  const safeWorld = await readFile(
+    new URL("../app/components/SafeTreasuryWorld.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.doesNotMatch(source, /from\s+["']next\/dynamic["']/);
+  assert.doesNotMatch(source, /Materializing ledger geometry/);
+  assert.match(source, /<SafeTreasuryWorld/);
+  assert.match(safeWorld, /2D CONTINUITY MODE/);
+  assert.match(safeWorld, /Retry 3D/);
+  assert.match(safeWorld, /supportsWebGL/);
+  assert.match(safeWorld, /webglcontextlost|did not become ready in time/);
+});

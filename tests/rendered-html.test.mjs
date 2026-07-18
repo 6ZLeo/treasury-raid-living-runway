@@ -38,6 +38,9 @@ test("server-renders the complete Treasury Raid experience", async () => {
   assert.match(html, /ENGINE AUTHORITATIVE/);
   assert.match(html, /MINIMUM VIABLE BANKRUPTCY/);
   assert.match(html, /2D AUDIT MODE/);
+  assert.match(html, /3D CAPABILITY CHECK/);
+  assert.match(html, /auditable 2D twin/);
+  assert.doesNotMatch(html, /Materializing ledger geometry/);
   assert.doesNotMatch(html, /codex-preview/);
   assert.doesNotMatch(html, /Your site is taking shape/);
   assert.doesNotMatch(html, /react-loading-skeleton/);

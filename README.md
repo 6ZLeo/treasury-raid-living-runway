@@ -54,6 +54,8 @@ The seeded demo finds this shortest verified chain:
 ## Product surfaces
 
 - Semantic low-poly 3D treasury city with clickable receivable towers.
+- Always-available 2D continuity twin with WebGL capability detection, renderer
+  deadline, context-loss recovery and manual 3D retry.
 - Timeline scrubber tied to deterministic daily engine state.
 - Baseline, fortified and efficient immutable branches.
 - Minimum Viable Bankruptcy attack certificate.

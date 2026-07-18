@@ -1,0 +1,249 @@
+"use client";
+
+import {
+  Component,
+  type CSSProperties,
+  type ErrorInfo,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { TreasuryWorld, type TreasuryWorldProps } from "./TreasuryWorld";
+
+type WorldMode = "checking" | "three-dimensional" | "continuity";
+
+type WorldBoundaryProps = {
+  children: ReactNode;
+  onFailure: (message: string) => void;
+};
+
+type WorldBoundaryState = {
+  failed: boolean;
+};
+
+class WorldErrorBoundary extends Component<WorldBoundaryProps, WorldBoundaryState> {
+  state: WorldBoundaryState = { failed: false };
+
+  static getDerivedStateFromError(): WorldBoundaryState {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown, info: ErrorInfo) {
+    const message = error instanceof Error ? error.message : "Unknown 3D rendering error";
+    console.error("Treasury World switched to continuity mode.", message, info.componentStack);
+    this.props.onFailure(message);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function supportsWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    const context =
+      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true }) ??
+      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    if (!context) return false;
+    const extension = context.getExtension("WEBGL_lose_context");
+    extension?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function ContinuityWorld({
+  props,
+  mode,
+  reason,
+  onRetry,
+}: {
+  props: TreasuryWorldProps;
+  mode: WorldMode;
+  reason: string;
+  onRetry: () => void;
+}) {
+  const branchColor =
+    props.branch === "fortified"
+      ? "#88a8ff"
+      : props.branch === "efficient"
+        ? "#dfbf6b"
+        : "#5ee6d5";
+  const selected =
+    props.receivables.find((item) => item.id === props.selectedId) ?? props.receivables[0];
+  const waterStyle = {
+    "--liquidity-level": String(Math.round(props.liquidityRatio * 100)) + "%",
+    "--branch-color": branchColor,
+  } as CSSProperties;
+
+  return (
+    <div
+      className="continuity-world"
+      data-world-mode="continuity"
+      role="region"
+      aria-label="Two-dimensional corporate liquidity twin"
+    >
+      <div className="continuity-notice">
+        <div>
+          <span>{mode === "checking" ? "3D CAPABILITY CHECK" : "2D CONTINUITY MODE"}</span>
+          <p>{reason}</p>
+        </div>
+        {mode === "continuity" && (
+          <button type="button" onClick={onRetry}>
+            Retry 3D
+          </button>
+        )}
+      </div>
+
+      <div className="continuity-map" style={waterStyle}>
+        <div className="continuity-grid" aria-hidden="true" />
+        <section className="continuity-reservoir">
+          <div className="reservoir-gauge">
+            <i />
+          </div>
+          <span>TREASURY RESERVOIR</span>
+          <strong>{Math.round(props.liquidityRatio * 100)}% reachable</strong>
+        </section>
+
+        <section
+          className={
+            "continuity-citadel " +
+            (props.covenantHeadroomRatio < 0.18 || props.raidActive ? "is-exposed" : "")
+          }
+        >
+          <div className="citadel-shield"><i /></div>
+          <span>DEBT CITADEL</span>
+          <strong>{Math.round(props.covenantHeadroomRatio * 100)}% covenant air</strong>
+        </section>
+
+        <section className="continuity-payroll">
+          <div><i /><i /><i /></div>
+          <span>PAYROLL HABITAT</span>
+          <strong>protected obligation</strong>
+        </section>
+
+        <div className="continuity-receivables" aria-label="Receivable towers">
+          {props.receivables.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={
+                "continuity-tower continuity-tower--" +
+                item.status +
+                (item.id === props.selectedId ? " is-selected" : "")
+              }
+              style={{ height: String(54 + Math.min(item.amount / 13000, 70)) + "px" }}
+              onClick={() => props.onSelect(item.id)}
+              aria-label={"Inspect " + item.customer}
+            >
+              <i />
+              <span>{item.customer.split(" ")[0]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className={"continuity-fault " + (props.raidActive ? "is-active" : "")}>
+          <i /><i /><i /><i />
+        </div>
+
+        <div className="continuity-selection">
+          <span>SELECTED NODE</span>
+          <strong>{selected.customer}</strong>
+          <small>Day {selected.dueDay} · {Math.round(selected.paymentProbability * 100)}% payment probability</small>
+        </div>
+      </div>
+
+      <div className="continuity-legend">
+        <span><i className="legend-cash" /> cash / healthy</span>
+        <span><i className="legend-watch" /> timing risk</span>
+        <span><i className="legend-fail" /> failure path</span>
+        <strong>All branch, raid, timeline and negotiation controls remain available.</strong>
+      </div>
+    </div>
+  );
+}
+
+export function SafeTreasuryWorld(props: TreasuryWorldProps) {
+  const [mode, setMode] = useState<WorldMode>("checking");
+  const [reason, setReason] = useState(
+    "The auditable 2D twin is available while this browser is checked for WebGL.",
+  );
+  const [attempt, setAttempt] = useState(0);
+  const timeoutRef = useRef<number | null>(null);
+
+  const clearDeadline = useCallback(() => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
+
+  const enterContinuityMode = useCallback(
+    (message: string) => {
+      clearDeadline();
+      setReason(message);
+      setMode("continuity");
+    },
+    [clearDeadline],
+  );
+
+  const markReady = useCallback(() => {
+    clearDeadline();
+    setMode("three-dimensional");
+  }, [clearDeadline]);
+
+  useEffect(() => {
+    clearDeadline();
+    const capabilityCheck = window.setTimeout(() => {
+      if (!supportsWebGL()) {
+        enterContinuityMode(
+          "WebGL or hardware acceleration is unavailable. The full 2D twin remains operational.",
+        );
+        return;
+      }
+
+      setMode("three-dimensional");
+      timeoutRef.current = window.setTimeout(() => {
+        enterContinuityMode(
+          "The 3D renderer did not become ready in time. The full 2D twin remains operational.",
+        );
+      }, 8000);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(capabilityCheck);
+      clearDeadline();
+    };
+  }, [attempt, clearDeadline, enterContinuityMode]);
+
+  function retry3D() {
+    setReason("Rechecking WebGL. The auditable 2D twin remains available.");
+    setMode("checking");
+    setAttempt((value) => value + 1);
+  }
+
+  if (mode !== "three-dimensional") {
+    return (
+      <ContinuityWorld
+        props={props}
+        mode={mode}
+        reason={reason}
+        onRetry={retry3D}
+      />
+    );
+  }
+
+  return (
+    <WorldErrorBoundary key={attempt} onFailure={enterContinuityMode}>
+      <TreasuryWorld
+        {...props}
+        onReady={markReady}
+        onFailure={enterContinuityMode}
+      />
+    </WorldErrorBoundary>
+  );
+}

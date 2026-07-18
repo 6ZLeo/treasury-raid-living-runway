@@ -3,7 +3,6 @@
 import { Suspense, useMemo } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
-  Environment,
   Float,
   Html,
   Line,
@@ -24,7 +23,7 @@ export type ReceivableNode = {
   status: "healthy" | "watch" | "critical";
 };
 
-type TreasuryWorldProps = {
+export type TreasuryWorldProps = {
   receivables: ReceivableNode[];
   selectedId: string;
   onSelect: (id: string) => void;
@@ -33,6 +32,8 @@ type TreasuryWorldProps = {
   raidActive: boolean;
   liquidityRatio: number;
   covenantHeadroomRatio: number;
+  onReady?: () => void;
+  onFailure?: (message: string) => void;
 };
 
 const branchColors: Record<WorldBranch, string> = {
@@ -189,14 +190,16 @@ function ReceivableTower({
 
   return (
     <group position={[x, 0.1, z]}>
-      <button
-        type="button"
-        className="sr-only"
-        onClick={onSelect}
-        aria-label={"Inspect receivable from " + item.customer}
-      >
-        Inspect {item.customer}
-      </button>
+      <Html center position={[0, height / 2, 0]}>
+        <button
+          type="button"
+          className="sr-only"
+          onClick={onSelect}
+          aria-label={"Inspect receivable from " + item.customer}
+        >
+          Inspect {item.customer}
+        </button>
+      </Html>
       <RoundedBox
         args={[0.72, height, 0.72]}
         radius={0.08}
@@ -291,7 +294,6 @@ function WorldScene(props: TreasuryWorldProps) {
         />
       ))}
       <FaultLine active={props.raidActive} />
-      <Environment preset="city" />
       <OrbitControls
         makeDefault
         enablePan={false}
@@ -314,6 +316,19 @@ export function TreasuryWorld(props: TreasuryWorldProps) {
         dpr={[1, 1.65]}
         camera={{ position: [9.5, 8.2, 10.5], fov: 42 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            (event) => {
+              event.preventDefault();
+              props.onFailure?.(
+                "The browser lost its WebGL context. The full 2D twin remains operational.",
+              );
+            },
+            { once: true },
+          );
+          props.onReady?.();
+        }}
       >
         <Suspense fallback={null}>
           <WorldScene {...props} />
