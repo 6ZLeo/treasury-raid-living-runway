@@ -2676,6 +2676,28 @@ button.world-place-label {
 .entity-lane-mark { width: 72px; font-size: 5px; letter-spacing: -0.01em; }
 .boundary-mark { padding: 3px 5px; color: #5f3000; background: #f3c95b; font-size: 6px; }
 
+.district-plaque {
+  display: inline-flex;
+  min-height: 19px;
+  padding: 4px 7px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+  background: #264c54;
+  box-shadow: 0 4px 10px rgba(20, 50, 56, 0.18);
+  font: 900 7px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.district-plaque.is-aqua { background: #078b80; }
+.district-plaque.is-purple { background: #7650a5; }
+.district-plaque.is-blue { background: #3159a7; }
+.district-plaque.is-gold { color: #4e3700; background: #f0cc64; }
+.district-plaque.is-danger { color: #ffffff; background: #d74d40; }
+
 .world-place-label.is-danger {
   border-color: rgba(255, 120, 104, 0.52);
   border-left-color: #ff7868;
@@ -2742,6 +2764,29 @@ button.world-place-label {
 @keyframes world-prompt-pulse {
   50% { transform: translateY(-4px); box-shadow: 0 0 0 10px rgba(94, 230, 213, 0); }
 }
+
+.world-interact-banner {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 22px;
+  width: min(430px, calc(100% - 340px));
+  min-width: 300px;
+  min-height: 62px;
+  padding: 9px 13px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  text-align: left;
+  transform: translateX(-50%);
+  animation: none;
+  pointer-events: auto;
+}
+
+.world-interact-banner > span { display: grid; gap: 5px; }
+.world-interact-banner strong { font-size: 13px; }
+.world-interact-banner small { color: #527076; font: 650 10px/1.3 var(--font-geist-mono), monospace; letter-spacing: 0; }
+.open-world-hud.is-night .world-interact-banner small { color: #a7c1c0; }
 
 .objective-marker {
   min-width: 190px;
@@ -3379,79 +3424,147 @@ button.world-place-label {
   background: rgba(153, 190, 188, 0.38);
 }
 
-.forge-menu {
-  width: min(460px, calc(100vw - 48px));
-  padding: 16px;
-  border: 2px solid #88a8ff;
+.world-modal-scrim {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  border: 0;
+  background: rgba(24, 46, 51, 0.58);
+  backdrop-filter: blur(7px) saturate(0.72);
+  cursor: default;
+  pointer-events: auto;
+}
+
+.forge-menu--modal {
+  position: absolute;
+  z-index: 21;
+  top: 50%;
+  left: 50%;
+  width: min(920px, calc(100% - 56px));
+  max-height: calc(100% - 56px);
+  padding: 25px;
+  overflow: auto;
+  border: 2px solid #3159b7;
+  color: #17343b;
+  background: #ffffff;
+  box-shadow: 0 34px 110px rgba(14, 39, 49, 0.36);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.open-world-hud.is-night .forge-menu--modal {
   color: #eff4ff;
-  background: rgba(7, 18, 36, 0.96);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(16px);
+  border-color: #88a8ff;
+  background: #0b192c;
+}
+
+.is-decision-open .world-utility,
+.is-decision-open .world-quest,
+.is-decision-open .world-scoreboard,
+.is-decision-open .world-factor-chain,
+.is-decision-open .world-tally-tip,
+.is-decision-open .world-controls,
+.is-decision-open .world-compass-card,
+.is-decision-open .world-toast,
+.is-decision-open .world-interact-banner {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .forge-menu-head {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 18px;
 }
 
-.forge-menu-head div {
-  display: grid;
-  gap: 6px;
-}
-
-.forge-menu-head span {
-  color: #aabfff;
-  font: 800 10px/1 var(--font-geist-mono), monospace;
-  letter-spacing: 0.1em;
-}
-
-.forge-menu-head strong {
-  font-size: 19px;
-}
+.forge-menu-head > div { display: grid; gap: 8px; }
+.forge-menu-head span { color: #3159b7; font: 850 11px/1 var(--font-geist-mono), monospace; letter-spacing: 0.1em; }
+.open-world-hud.is-night .forge-menu-head span { color: #aabfff; }
+.forge-menu-head strong { font-size: 25px; line-height: 1.12; }
+.forge-menu-head p { margin: 0; color: #5e7478; font-size: 13px; line-height: 1.45; }
+.open-world-hud.is-night .forge-menu-head p { color: #acbbce; }
 
 .forge-menu-head > button {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(172, 195, 255, 0.45);
-  color: #dfe7ff;
-  background: transparent;
-  font-size: 21px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid rgba(49, 89, 183, 0.3);
+  color: #274a9c;
+  background: #f4f7ff;
+  font-size: 25px;
   cursor: pointer;
 }
 
-.forge-menu > button {
-  width: 100%;
-  min-height: 58px;
-  padding: 9px 11px;
+.open-world-hud.is-night .forge-menu-head > button { color: #dfe7ff; border-color: rgba(172, 195, 255, 0.4); background: rgba(255, 255, 255, 0.05); }
+
+.forge-options {
   display: grid;
-  grid-template-columns: 31px 1fr;
-  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
   gap: 11px;
-  border: 1px solid rgba(150, 177, 245, 0.26);
-  color: #eef3ff;
-  background: rgba(91, 124, 207, 0.1);
+}
+
+.forge-option {
+  min-width: 0;
+  min-height: 230px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-content: start;
+  gap: 12px;
+  border: 1px solid #cbd7e3;
+  border-top: 5px solid #3159b7;
+  color: #17343b;
+  background: #f8fafb;
   text-align: left;
   cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
 }
 
-.forge-menu > button + button { margin-top: 7px; }
-.forge-menu > button:hover { border-color: #88a8ff; background: rgba(110, 143, 231, 0.24); }
-.forge-menu > button > i {
-  width: 31px;
-  height: 31px;
+.forge-option.is-gold { border-top-color: #c69316; }
+.forge-option.is-blue { border-top-color: #3159b7; }
+.forge-option.is-green { border-top-color: #16856a; }
+.forge-option:hover { border-color: #7590c8; box-shadow: 0 13px 28px rgba(31, 63, 91, 0.14); transform: translateY(-3px); }
+.forge-option:disabled { cursor: default; opacity: 0.62; transform: none; }
+.open-world-hud.is-night .forge-option { color: #eef3ff; border-color: rgba(150, 177, 245, 0.32); background: #12223a; }
+
+.forge-option > i {
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
-  border: 1px solid #88a8ff;
-  font: 800 11px/1 var(--font-geist-mono), monospace;
+  border: 1px solid currentColor;
+  color: #3159b7;
+  font: 900 12px/1 var(--font-geist-mono), monospace;
   font-style: normal;
 }
-.forge-menu > button > span { display: grid; gap: 5px; }
-.forge-menu > button strong { font-size: 13px; }
-.forge-menu > button small { color: #aebbd8; font: 650 10px/1.25 var(--font-geist-mono), monospace; }
-.forge-menu > p { margin: 12px 0 0; color: #9aa9c9; font-size: 11px; line-height: 1.4; }
+
+.forge-option-copy { min-width: 0; display: grid; align-content: start; gap: 8px; }
+.forge-option-copy em { color: #3159b7; font: 850 9px/1 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: 0.08em; }
+.forge-option.is-gold .forge-option-copy em { color: #8a6200; }
+.forge-option.is-green .forge-option-copy em { color: #08745b; }
+.forge-option-copy strong { font-size: 15px; line-height: 1.25; }
+.forge-option-copy small { color: #5d7377; font: 700 11px/1.35 var(--font-geist-mono), monospace; }
+.forge-option-copy p { margin: 2px 0 0; color: #344e54; font-size: 12px; line-height: 1.45; }
+.forge-option-copy b { margin-top: 5px; padding-top: 9px; border-top: 1px solid #dce4e8; color: #60777b; font: 750 9px/1.4 var(--font-geist-mono), monospace; }
+.open-world-hud.is-night .forge-option-copy small,
+.open-world-hud.is-night .forge-option-copy p,
+.open-world-hud.is-night .forge-option-copy b { color: #afbdd1; }
+
+.forge-menu-foot {
+  margin-top: 15px;
+  padding-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #dce4e8;
+  color: #60777b;
+  font: 700 10px/1.4 var(--font-geist-mono), monospace;
+}
+
+.forge-menu-foot kbd { padding: 6px 8px; border: 1px solid #a9b8c2; color: #3159b7; font: inherit; }
 
 .after-action-heading {
   margin: 34px auto 14px;
@@ -3574,6 +3687,8 @@ button.world-place-label {
   .financial-map-chain { grid-template-columns: 1fr; }
   .financial-map-chain > b { justify-self: center; transform: rotate(90deg); }
   .world-financial-map { max-height: calc(100% - 36px); overflow: auto; }
+  .forge-options { grid-template-columns: 1fr; }
+  .forge-option { min-height: 0; }
 }
 
 @media (max-width: 620px) {
@@ -3618,7 +3733,17 @@ button.world-place-label {
   .world-place-label > strong { font-size: 13px; }
   .world-place-label > small { font-size: 10px; }
   .objective-marker strong { font-size: 13px; }
-  .forge-menu { width: min(390px, calc(100vw - 24px)); }
+  .world-interact-banner { bottom: 84px; width: calc(100% - 24px); min-width: 0; }
+  .world-interact-banner small { font-size: 9px; }
+  .forge-menu--modal { width: calc(100% - 16px); max-height: calc(100% - 16px); padding: 16px; }
+  .forge-menu-head { margin-bottom: 13px; }
+  .forge-menu-head strong { font-size: 20px; }
+  .forge-menu-head p { font-size: 11px; }
+  .forge-option { padding: 12px; grid-template-columns: 32px 1fr; }
+  .forge-option > i { width: 32px; height: 32px; }
+  .forge-option-copy strong { font-size: 13px; }
+  .forge-option-copy p { font-size: 11px; }
+  .forge-menu-foot { align-items: start; }
   .world-onboarding {
     width: calc(100% - 24px);
     max-height: calc(100% - 24px);

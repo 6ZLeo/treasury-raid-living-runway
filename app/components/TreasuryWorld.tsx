@@ -108,6 +108,12 @@ const missionCopy = [
   },
 ] as const;
 
+const actionWorldEffects = [
+  { label: "COLLECTION TIMING", world: "Express cargo reaches the canal before the test", tone: "gold" },
+  { label: "CREDIT TIMING", world: "The covenant drawbridge opens before eligibility freezes", tone: "blue" },
+  { label: "CASH PRESERVATION", world: "Reservoir water is preserved without breaking operations", tone: "green" },
+] as const;
+
 const receivablePositions: [number, number][] = [
   [-10.2, -5.6],
   [-11.2, -2.3],
@@ -354,7 +360,7 @@ function TallyBot({ daylight }: { daylight: boolean }) {
         <sphereGeometry args={[0.07, 10, 10]} />
         <meshBasicMaterial color="#ff8b70" />
       </mesh>
-      <Html center position={[0, -0.4, -0.24]} distanceFactor={8}><span className="tally-body-mark">TALLY</span></Html>
+      <Html center position={[0, -0.4, -0.24]} distanceFactor={8} zIndexRange={[6, 2]}><span className="tally-body-mark">TALLY</span></Html>
     </group>
   );
 }
@@ -415,7 +421,7 @@ function IntelShard({
         <ringGeometry args={[0.28, 0.36, 20]} />
         <meshBasicMaterial color="#f0bf3c" transparent opacity={0.55} />
       </mesh>
-      <Html center position={[0, 0.55, 0]} distanceFactor={10}><span className="evidence-file-mark">{["CUSTOMER PO", "RESERVE RULE", "CREDIT TERM", "PAYROLL ROSTER"][index]}</span></Html>
+      <Html center position={[0, 0.55, 0]} distanceFactor={10} zIndexRange={[6, 2]}><span className="evidence-file-mark">{["CUSTOMER PO", "RESERVE RULE", "CREDIT TERM", "PAYROLL ROSTER"][index]}</span></Html>
     </group>
   );
 }
@@ -426,7 +432,7 @@ function InvoiceCrate({ position, critical = false, scale = 1 }: { position: [nu
       <mesh castShadow><boxGeometry args={[0.82, 0.7, 0.72]} /><meshStandardMaterial color={critical ? "#ee745f" : "#dcae58"} roughness={0.82} /></mesh>
       <mesh position={[0, 0, -0.37]}><boxGeometry args={[0.62, 0.1, 0.025]} /><meshStandardMaterial color={critical ? "#7e2c27" : "#7c5727"} /></mesh>
       <mesh position={[0, 0, 0.37]}><boxGeometry args={[0.62, 0.1, 0.025]} /><meshStandardMaterial color={critical ? "#7e2c27" : "#7c5727"} /></mesh>
-      <Html center position={[0, 0, -0.39]} distanceFactor={8}><span className="invoice-crate-mark">INVOICE</span></Html>
+      <Html center position={[0, 0, -0.39]} distanceFactor={8} zIndexRange={[6, 2]}><span className="invoice-crate-mark">INVOICE</span></Html>
     </group>
   );
 }
@@ -437,12 +443,14 @@ function RevenueHarbor({
   onInspect,
   daylight,
   raidActive,
+  showLabel,
 }: {
   item: ReceivableNode;
   selected: boolean;
   onInspect: () => void;
   daylight: boolean;
   raidActive: boolean;
+  showLabel: boolean;
 }) {
   const craneHook = useRef<Group>(null);
   useFrame(({ clock }) => {
@@ -472,16 +480,18 @@ function RevenueHarbor({
       </group>
       <mesh position={[-1.35, 0.56, 1.35]} castShadow><boxGeometry args={[1.5, 1.12, 0.72]} /><meshStandardMaterial color={daylight ? "#f5f6f2" : "#29434b"} /></mesh>
       <mesh position={[-1.35, 1.24, 1.35]} castShadow><boxGeometry args={[1.7, 0.22, 0.9]} /><meshStandardMaterial color="#24889b" /></mesh>
-      <Html center position={[-1.35, 0.73, 0.96]} distanceFactor={9}><span className="harbor-office-mark">ACCOUNTS RECEIVABLE</span></Html>
+      <Html center position={[-1.35, 0.73, 0.96]} distanceFactor={9} zIndexRange={[6, 2]}><span className="harbor-office-mark">ACCOUNTS RECEIVABLE</span></Html>
       <mesh position={[0.5, 0.43, 1.35]} castShadow><boxGeometry args={[1.7, 0.78, 0.72]} /><meshStandardMaterial color={raidActive ? "#f0b2a9" : "#d8eeea"} /></mesh>
-      <Html center position={[0.5, 0.45, 0.96]} distanceFactor={9}><span className="harbor-office-mark">{Math.round(item.paymentProbability * 100)}% PAY PROBABILITY</span></Html>
-      <Html center position={[0, 4.12, 0]} distanceFactor={11}>
-        <button className={`world-place-label is-harbor ${daylight ? "is-day-label" : ""} ${selected ? "is-selected" : ""}`} type="button" onClick={onInspect}>
-          <span>REVENUE HARBOR · PROMISES ENTER HERE</span>
-          <strong>Northstar invoice · ${Math.round(item.amount / 1000)}K</strong>
-          <small>crates = amount · clock = Day {item.dueDay} · red cargo = timing risk</small>
-        </button>
-      </Html>
+      <Html center position={[0.5, 0.45, 0.96]} distanceFactor={9} zIndexRange={[6, 2]}><span className="harbor-office-mark">{Math.round(item.paymentProbability * 100)}% PAY PROBABILITY</span></Html>
+      {showLabel && (
+        <Html center position={[0, 4.12, 0]} distanceFactor={11} zIndexRange={[16, 8]}>
+          <button className={`world-place-label is-harbor ${daylight ? "is-day-label" : ""} ${selected ? "is-selected" : ""}`} type="button" onClick={onInspect}>
+            <span>REVENUE HARBOR · PROMISES ENTER HERE</span>
+            <strong>Northstar invoice · ${Math.round(item.amount / 1000)}K</strong>
+            <small>crates = amount · clock = Day {item.dueDay} · red cargo = timing risk</small>
+          </button>
+        </Html>
+      )}
     </group>
   );
 }
@@ -492,12 +502,14 @@ function ReceivableTower({
   selected,
   onInspect,
   daylight,
+  showLabel,
 }: {
   item: ReceivableNode;
   index: number;
   selected: boolean;
   onInspect: () => void;
   daylight: boolean;
+  showLabel: boolean;
 }) {
   const [x, z] = receivablePositions[index] ?? [0, 0];
   const height = 1.25 + Math.min(item.amount / 430000, 2.05);
@@ -538,8 +550,8 @@ function ReceivableTower({
           <meshBasicMaterial color={item.status === "critical" ? "#d7483e" : "#315d66"} />
         </mesh>
       </group>
-      {(index === 0 || selected) && (
-        <Html center position={[0, height + 0.72, 0]} distanceFactor={10}>
+      {showLabel && selected && (
+        <Html center position={[0, height + 0.72, 0]} distanceFactor={10} zIndexRange={[16, 8]}>
           <button className={`world-place-label ${daylight ? "is-day-label" : ""}`} type="button" onClick={onInspect}>
             <span>{item.status.toUpperCase()} RECEIVABLE</span>
             <strong>{item.customer} AR Office</strong>
@@ -551,7 +563,7 @@ function ReceivableTower({
   );
 }
 
-function TreasuryReservoir({ ratio, daylight }: { ratio: number; daylight: boolean }) {
+function TreasuryReservoir({ ratio, daylight, showLabel }: { ratio: number; daylight: boolean; showLabel: boolean }) {
   const level = Math.max(0.1, Math.min(1, ratio));
   return (
     <group position={[-2.15, 0, 5.75]}>
@@ -567,18 +579,21 @@ function TreasuryReservoir({ ratio, daylight }: { ratio: number; daylight: boole
       <mesh position={[1.95, 0.78, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.22, 0.22, 1.55, 12]} /><meshStandardMaterial color="#6e8f95" metalness={0.32} /></mesh>
       <mesh position={[-1.9, 1.42, 0]}><boxGeometry args={[0.12, 2.25, 0.12]} /><meshStandardMaterial color="#47656c" /></mesh>
       <mesh position={[-1.83, 0.32 + level * 1.1, -0.01]}><boxGeometry args={[0.18, 0.14, 0.18]} /><meshStandardMaterial color={level > 0.35 ? "#4cdbc4" : "#ef6558"} emissive={level > 0.35 ? "#4cdbc4" : "#ef6558"} emissiveIntensity={0.55} /></mesh>
-      <Html center position={[0, 2.05, 0]} distanceFactor={11}>
-        <div className={`world-place-label is-static ${daylight ? "is-day-label" : ""}`}>
-          <span>LIQUIDITY RESERVOIR · MONEY USABLE NOW</span>
-          <strong>{Math.round(level * 100)}% reachable liquidity</strong>
-          <small>water = settled cash + eligible credit · gauge excludes restricted funds</small>
-        </div>
-      </Html>
+      <Html center position={[0, 0.82, -1.64]} distanceFactor={10} zIndexRange={[6, 2]}><span className="district-plaque is-aqua">USABLE LIQUIDITY</span></Html>
+      {showLabel && (
+        <Html center position={[0, 2.05, 0]} distanceFactor={11} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static ${daylight ? "is-day-label" : ""}`}>
+            <span>LIQUIDITY RESERVOIR · MONEY USABLE NOW</span>
+            <strong>{Math.round(level * 100)}% reachable liquidity</strong>
+            <small>water = settled cash + eligible credit · gauge excludes restricted funds</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
-function ProcessorReservePlant({ raidActive, daylight }: { raidActive: boolean; daylight: boolean }) {
+function ProcessorReservePlant({ raidActive, daylight, showLabel }: { raidActive: boolean; daylight: boolean; showLabel: boolean }) {
   const restrictedLevel = raidActive ? 0.9 : 0.36;
   return (
     <group position={[landmarks.processor.x, 0, landmarks.processor.z]}>
@@ -586,23 +601,26 @@ function ProcessorReservePlant({ raidActive, daylight }: { raidActive: boolean; 
       {[-0.78, 0.78].map((x, index) => <group key={x} position={[x, 0, 0]}>
         <mesh position={[0, 0.95, 0]}><cylinderGeometry args={[0.62, 0.62, 1.65, 18]} /><meshStandardMaterial color={index === 0 ? "#bdece6" : raidActive ? "#f0aaa2" : "#d9ccef"} transparent opacity={0.92} /></mesh>
         <mesh position={[0, index === 0 ? 0.75 : 0.28 + restrictedLevel * 0.72, 0]}><cylinderGeometry args={[0.53, 0.53, 0.18, 18]} /><meshStandardMaterial color={index === 0 ? "#53d8c6" : "#9a69d1"} emissive={index === 0 ? "#53d8c6" : "#b04488"} emissiveIntensity={0.25} /></mesh>
-        <Html center position={[0, 1.02, -0.64]} distanceFactor={9}><span className={`reserve-tank-mark ${index === 1 ? "is-locked" : ""}`}>{index === 0 ? "FREE" : "RESTRICTED"}</span></Html>
+        <Html center position={[0, 1.02, -0.64]} distanceFactor={9} zIndexRange={[6, 2]}><span className={`reserve-tank-mark ${index === 1 ? "is-locked" : ""}`}>{index === 0 ? "FREE" : "RESTRICTED"}</span></Html>
       </group>)}
       <mesh position={[0, 1.95, 0]}><boxGeometry args={[2.55, 0.22, 0.24]} /><meshStandardMaterial color="#60757d" metalness={0.3} /></mesh>
       <mesh position={[0, 1.3, -0.02]}><boxGeometry args={[0.2, 1.25, 0.2]} /><meshStandardMaterial color={raidActive ? "#e14d44" : "#3f807a"} /></mesh>
       <mesh position={[0, 1.7, -0.22]} rotation={[0, 0, raidActive ? Math.PI / 2 : 0]}><boxGeometry args={[0.12, 0.82, 0.12]} /><meshStandardMaterial color={raidActive ? "#f1b13d" : "#5edcca"} /></mesh>
-      <Html center position={[0, 2.8, 0]} distanceFactor={10}>
-        <div className={`world-place-label is-static is-reserve ${daylight ? "is-day-label" : ""} ${raidActive ? "is-danger" : ""}`}>
-          <span>{raidActive ? "$180K DIVERTED · NOT AVAILABLE" : "SETTLEMENT GATE · NORMAL RESERVE"}</span>
-          <strong>Payment Processor Reserve Lock</strong>
-          <small>purple tank = real cash legally held back from payroll use</small>
-        </div>
-      </Html>
+      <Html center position={[0, 0.36, -1.33]} distanceFactor={10} zIndexRange={[6, 2]}><span className="district-plaque is-purple">PROCESSOR RESERVE LOCK</span></Html>
+      {showLabel && (
+        <Html center position={[0, 2.8, 0]} distanceFactor={10} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-reserve ${daylight ? "is-day-label" : ""} ${raidActive ? "is-danger" : ""}`}>
+            <span>{raidActive ? "$180K DIVERTED · NOT AVAILABLE" : "SETTLEMENT GATE · NORMAL RESERVE"}</span>
+            <strong>Payment Processor Reserve Lock</strong>
+            <small>purple tank = real cash legally held back from payroll use</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
-function CovenantBank({ frozen, headroom, daylight }: { frozen: boolean; headroom: number; daylight: boolean }) {
+function CovenantBank({ frozen, headroom, daylight, showLabel }: { frozen: boolean; headroom: number; daylight: boolean; showLabel: boolean }) {
   const normalized = Math.max(0.03, Math.min(1, headroom));
   return (
     <group position={[landmarks.covenant.x, 0, landmarks.covenant.z]}>
@@ -613,13 +631,16 @@ function CovenantBank({ frozen, headroom, daylight }: { frozen: boolean; headroo
       <mesh position={[0, 0.62, -1.55]} rotation={[0, 0, frozen ? 0 : -0.75]}><boxGeometry args={[2.9, 0.18, 0.22]} /><meshStandardMaterial color={frozen ? "#e25449" : "#48c9b6"} emissive={frozen ? "#e25449" : "#48c9b6"} emissiveIntensity={0.28} /></mesh>
       <mesh position={[-1.55, 1.32, -1.38]}><boxGeometry args={[0.18, 2.2, 0.18]} /><meshStandardMaterial color="#5d7378" /></mesh>
       <mesh position={[-1.55, 0.34 + normalized * 1.55, -1.5]}><boxGeometry args={[0.28, 0.17, 0.1]} /><meshStandardMaterial color={frozen ? "#e25449" : "#efc954"} emissive={frozen ? "#e25449" : "#efc954"} emissiveIntensity={0.48} /></mesh>
-      <Html center position={[0, 4.25, 0]} distanceFactor={11}>
-        <div className={`world-place-label is-static is-covenant ${daylight ? "is-day-label" : ""} ${frozen ? "is-danger" : ""}`}>
-          <span>{frozen ? "CREDIT BRIDGE CLOSED" : "REVOLVER ELIGIBLE"}</span>
-          <strong>Covenant Bank · {Math.round(normalized * 100)}% headroom</strong>
-          <small>barrier = whether the company may still draw committed credit</small>
-        </div>
-      </Html>
+      <Html center position={[0, 1.05, -1.32]} distanceFactor={10} zIndexRange={[6, 2]}><span className={`district-plaque is-blue ${frozen ? "is-danger" : ""}`}>COVENANT · CREDIT GATE</span></Html>
+      {showLabel && (
+        <Html center position={[0, 4.25, 0]} distanceFactor={11} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-covenant ${daylight ? "is-day-label" : ""} ${frozen ? "is-danger" : ""}`}>
+            <span>{frozen ? "CREDIT BRIDGE CLOSED" : "REVOLVER ELIGIBLE"}</span>
+            <strong>Covenant Bank · {Math.round(normalized * 100)}% headroom</strong>
+            <small>barrier = whether the company may still draw committed credit</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -635,13 +656,13 @@ function PaymentPriorityBoulevard({ raidActive, daylight }: { raidActive: boolea
       {stops.map((stop) => <group key={stop.title} position={[0, 0, stop.z]}>
         <mesh position={[0, 0.7, 0]}><boxGeometry args={[0.13, 1.4, 0.13]} /><meshStandardMaterial color="#60757a" /></mesh>
         <mesh position={[0, 1.42, 0]}><boxGeometry args={[1.25, 0.72, 0.14]} /><meshStandardMaterial color={stop.rank === "1" && raidActive ? "#ee5a4e" : daylight ? "#ffffff" : "#263f47"} /></mesh>
-        <Html center position={[0, 1.45, -0.1]} distanceFactor={9}><span className={`priority-sign ${stop.rank === "1" && raidActive ? "is-danger" : ""}`}><b>{stop.rank}</b>{stop.title}<small>{stop.detail}</small></span></Html>
+        <Html center position={[0, 1.45, -0.1]} distanceFactor={9} zIndexRange={[6, 2]}><span className={`priority-sign ${stop.rank === "1" && raidActive ? "is-danger" : ""}`}><b>{stop.rank}</b>{stop.title}<small>{stop.detail}</small></span></Html>
       </group>)}
     </group>
   );
 }
 
-function RunwayClocktower({ day, daylight }: { day: number; daylight: boolean }) {
+function RunwayClocktower({ day, daylight, showLabel }: { day: number; daylight: boolean; showLabel: boolean }) {
   const progress = Math.max(0, Math.min(1, day / 91));
   return (
     <group position={[2.25, 0, 5.55]}>
@@ -652,15 +673,17 @@ function RunwayClocktower({ day, daylight }: { day: number; daylight: boolean })
         <mesh position={[0.08, -0.04, -0.09]} rotation={[0, 0, -progress * Math.PI * 1.65]}><boxGeometry args={[0.05, 0.43, 0.035]} /><meshBasicMaterial color="#244954" /></mesh>
       </group>
       <mesh position={[0, 0.45, -0.82]}><boxGeometry args={[1.16, 0.76, 0.06]} /><meshStandardMaterial color="#183b45" /></mesh>
-      <Html center position={[0, 0.45, -0.87]} distanceFactor={9}><span className="runway-day-mark">DAY <b>{day}</b> / 91</span></Html>
+      <Html center position={[0, 0.45, -0.87]} distanceFactor={9} zIndexRange={[6, 2]}><span className="runway-day-mark">DAY <b>{day}</b> / 91</span></Html>
       {Array.from({ length: 13 }, (_, index) => <mesh key={index} position={[-0.66 + index * 0.11, 1.05, -0.83]}><boxGeometry args={[0.075, 0.16, 0.04]} /><meshStandardMaterial color={index / 13 < progress ? "#50d6c3" : "#9bb0ad"} emissive={index / 13 < progress ? "#50d6c3" : "#000000"} emissiveIntensity={0.25} /></mesh>)}
-      <Html center position={[0, 3.72, 0]} distanceFactor={11}>
-        <div className={`world-place-label is-static is-clock ${daylight ? "is-day-label" : ""}`}>
-          <span>TIME IS A FINANCIAL FACTOR</span>
-          <strong>91-Day Runway Clock</strong>
-          <small>every receipt and obligation is ordered by settlement timestamp</small>
-        </div>
-      </Html>
+      {showLabel && (
+        <Html center position={[0, 3.72, 0]} distanceFactor={11} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-clock ${daylight ? "is-day-label" : ""}`}>
+            <span>TIME IS A FINANCIAL FACTOR</span>
+            <strong>91-Day Runway Clock</strong>
+            <small>every receipt and obligation is ordered by settlement timestamp</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -671,10 +694,10 @@ function EntityBoundaryCheckpoint({ daylight }: { daylight: boolean }) {
       {[-0.62, 0.62].map((x, index) => <group key={x} position={[x, 0, 0]}>
         <mesh position={[0, 0.65, 0]}><boxGeometry args={[0.92, 1.3, 0.28]} /><meshStandardMaterial color={daylight ? "#eff3f0" : "#324c54"} /></mesh>
         <mesh position={[0, 0.54, -0.18]}><boxGeometry args={[0.55, 0.66, 0.06]} /><meshStandardMaterial color={index === 0 ? "#5aa0d8" : "#8a70c4"} /></mesh>
-        <Html center position={[0, 0.55, -0.24]} distanceFactor={9}><span className="entity-lane-mark">{index === 0 ? "ENTITY A · USD" : "ENTITY B · EUR"}</span></Html>
+        <Html center position={[0, 0.55, -0.24]} distanceFactor={9} zIndexRange={[6, 2]}><span className="entity-lane-mark">{index === 0 ? "ENTITY A · USD" : "ENTITY B · EUR"}</span></Html>
       </group>)}
       <mesh position={[0, 1.48, 0]}><boxGeometry args={[2.25, 0.3, 0.34]} /><meshStandardMaterial color="#4f646a" /></mesh>
-      <Html center position={[0, 1.52, -0.22]} distanceFactor={9}><span className="boundary-mark">NO CROSS-ENTITY NETTING</span></Html>
+      <Html center position={[0, 1.52, -0.22]} distanceFactor={9} zIndexRange={[6, 2]}><span className="boundary-mark">NO CROSS-ENTITY NETTING</span></Html>
     </group>
   );
 }
@@ -710,7 +733,7 @@ function RiskPulse({ path, index, active, contained }: { path: [number, number, 
   return <group ref={pulse}><mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.1, 12]} /><meshStandardMaterial color={contained ? "#329ddc" : active ? "#ef554a" : "#58d9c7"} emissive={contained ? "#329ddc" : active ? "#ef554a" : "#58d9c7"} emissiveIntensity={0.65} /></mesh></group>;
 }
 
-function PayrollHabitat({ daylight, atRisk }: { daylight: boolean; atRisk: boolean }) {
+function PayrollHabitat({ daylight, atRisk, showLabel }: { daylight: boolean; atRisk: boolean; showLabel: boolean }) {
   return (
     <group position={[landmarks.payroll.x, 0, landmarks.payroll.z]}>
       {[[-1.55, -0.65, 1.05], [0, -0.6, 1.35], [1.55, -0.65, 1.1], [-0.8, 1.05, 0.95], [0.95, 1.08, 1.18]].map(([x, z, height], index) => (
@@ -746,18 +769,21 @@ function PayrollHabitat({ daylight, atRisk }: { daylight: boolean; atRisk: boole
         <mesh><cylinderGeometry args={[0.48, 0.48, 0.14, 28]} /><meshStandardMaterial color="#fffdf7" /></mesh>
         <mesh position={[0.1, -0.05, -0.1]} rotation={[0, 0, -0.68]}><boxGeometry args={[0.05, 0.38, 0.035]} /><meshBasicMaterial color={atRisk ? "#d7473b" : "#244954"} /></mesh>
       </group>
-      <Html center position={[0, 3.25, 0]} distanceFactor={11}>
-        <div className={`world-place-label is-static is-payroll ${daylight ? "is-day-label" : ""} ${atRisk ? "is-danger" : ""}`}>
-          <span>{atRisk ? "DAY 28 PAYROLL AT RISK" : "PAYROLL FUNDED · PEOPLE PROTECTED"}</span>
-          <strong>Payroll Neighborhood · hard-priority settlement</strong>
-          <small>homes + workers = real obligations · clock = payment deadline</small>
-        </div>
-      </Html>
+      <Html center position={[0, 0.32, -1.38]} distanceFactor={10} zIndexRange={[6, 2]}><span className={`district-plaque is-gold ${atRisk ? "is-danger" : ""}`}>PAYROLL · DAY 28</span></Html>
+      {showLabel && (
+        <Html center position={[0, 3.25, 0]} distanceFactor={11} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-payroll ${daylight ? "is-day-label" : ""} ${atRisk ? "is-danger" : ""}`}>
+            <span>{atRisk ? "DAY 28 PAYROLL AT RISK" : "PAYROLL FUNDED · PEOPLE PROTECTED"}</span>
+            <strong>Payroll Neighborhood · hard-priority settlement</strong>
+            <small>homes + workers = real obligations · clock = payment deadline</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
-function RaidRift({ active, contained, daylight }: { active: boolean; contained: boolean; daylight: boolean }) {
+function RaidRift({ active, contained, daylight, showLabel }: { active: boolean; contained: boolean; daylight: boolean; showLabel: boolean }) {
   const group = useRef<Group>(null);
   useFrame(({ clock }) => {
     if (group.current) group.current.rotation.y = clock.elapsedTime * (active ? 1.6 : 0.45);
@@ -797,18 +823,21 @@ function RaidRift({ active, contained, daylight }: { active: boolean; contained:
           lineWidth={4}
         />
       )}
-      <Html center position={[0, 4.55, 0]} distanceFactor={10}>
-        <div className={`world-place-label is-static ${daylight ? "is-day-label" : ""} ${active ? "is-danger" : ""}`}>
-          <span>{active ? "FAILURE CHAIN RELEASED" : contained ? "CHAIN BROKEN · PAYROLL SAFE" : "CONTROLLED STRESS-TEST PORTAL"}</span>
-          <strong>Minimum-Viable-Bankruptcy Gate</strong>
-          <small>{active ? "follow the red pulses: invoice → reserve → credit → payroll" : "press E to expose the smallest plausible bankruptcy path"}</small>
-        </div>
-      </Html>
+      <Html center position={[0, 0.42, -0.48]} distanceFactor={10} zIndexRange={[6, 2]}><span className={`district-plaque ${active ? "is-danger" : ""}`}>MVB STRESS TEST</span></Html>
+      {showLabel && (
+        <Html center position={[0, 4.55, 0]} distanceFactor={10} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static ${daylight ? "is-day-label" : ""} ${active ? "is-danger" : ""}`}>
+            <span>{active ? "FAILURE CHAIN RELEASED" : contained ? "CHAIN BROKEN · PAYROLL SAFE" : "CONTROLLED STRESS-TEST PORTAL"}</span>
+            <strong>Minimum-Viable-Bankruptcy Gate</strong>
+            <small>{active ? "follow the red pulses: invoice → reserve → credit → payroll" : "press E to expose the smallest plausible bankruptcy path"}</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
-function ActionForge({ fortified, daylight, selectedAction }: { fortified: boolean; daylight: boolean; selectedAction?: string }) {
+function ActionForge({ fortified, daylight, selectedAction, showLabel }: { fortified: boolean; daylight: boolean; selectedAction?: string; showLabel: boolean }) {
   const hammer = useRef<Group>(null);
   useFrame(({ clock }) => {
     if (hammer.current) hammer.current.rotation.z = -0.5 + Math.sin(clock.elapsedTime * 2.2) * 0.32;
@@ -824,7 +853,7 @@ function ActionForge({ fortified, daylight, selectedAction }: { fortified: boole
         const ids = ["customer-prepay", "draw-early", "capex-option"];
         const active = selectedAction === ids[index];
         const color = index === 0 ? "#e0b054" : index === 1 ? "#66a1e8" : "#62be91";
-        return <group key={x} position={[x, 0.2, 1.55]}><mesh position={[0, 0.45, 0]}><boxGeometry args={[0.82, 0.9, 0.55]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={active ? 0.75 : 0.06} /></mesh>{active && <pointLight position={[0, 1, 0]} color={color} intensity={4} distance={2.4} />}<Html center position={[0, 0.45, -0.3]} distanceFactor={9}><span className={`action-bay-mark ${active ? "is-active" : ""}`}>{["PREPAY", "EARLY DRAW", "DEFER CAPEX"][index]}</span></Html></group>;
+        return <group key={x} position={[x, 0.2, 1.55]}><mesh position={[0, 0.45, 0]}><boxGeometry args={[0.82, 0.9, 0.55]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={active ? 0.75 : 0.06} /></mesh>{active && <pointLight position={[0, 1, 0]} color={color} intensity={4} distance={2.4} />}<Html center position={[0, 0.45, -0.3]} distanceFactor={9} zIndexRange={[6, 2]}><span className={`action-bay-mark ${active ? "is-active" : ""}`}>{["PREPAY", "EARLY DRAW", "DEFER CAPEX"][index]}</span></Html></group>;
       })}
       <group ref={hammer} position={[0.92, 2.08, 0]}>
         <mesh position={[0, -0.34, 0]}><boxGeometry args={[0.11, 0.72, 0.11]} /><meshStandardMaterial color="#8b623e" /></mesh>
@@ -838,18 +867,21 @@ function ActionForge({ fortified, daylight, selectedAction }: { fortified: boole
         <octahedronGeometry args={[0.48, 0]} />
         <meshStandardMaterial color="#88a8ff" emissive="#88a8ff" emissiveIntensity={fortified ? 0.72 : 0.28} />
       </mesh>
-      <Html center position={[0, 3.35, 0]} distanceFactor={10}>
-        <div className={`world-place-label is-static is-forge ${daylight ? "is-day-label" : ""}`}>
-          <span>{fortified ? "DEFENSE ROUTE BUILT" : "CHOOSE HOW TO RESTORE FLOW"}</span>
-          <strong>Treasury Action Lab</strong>
-          <small>three bays = collection timing · credit timing · cash preservation</small>
-        </div>
-      </Html>
+      <Html center position={[0, 1.5, -1.52]} distanceFactor={10} zIndexRange={[6, 2]}><span className="district-plaque is-blue">TREASURY ACTION LAB</span></Html>
+      {showLabel && (
+        <Html center position={[0, 3.35, 0]} distanceFactor={10} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-forge ${daylight ? "is-day-label" : ""}`}>
+            <span>{fortified ? "DEFENSE ROUTE BUILT" : "CHOOSE HOW TO RESTORE FLOW"}</span>
+            <strong>Treasury Action Lab</strong>
+            <small>three bays = collection timing · credit timing · cash preservation</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
-function OracleSpire({ loading, headline, daylight }: { loading?: boolean; headline?: string | null; daylight: boolean }) {
+function OracleSpire({ loading, headline, daylight, showLabel }: { loading?: boolean; headline?: string | null; daylight: boolean; showLabel: boolean }) {
   const crystal = useRef<Group>(null);
   useFrame(({ clock }) => {
     if (crystal.current) {
@@ -872,13 +904,15 @@ function OracleSpire({ loading, headline, daylight }: { loading?: boolean; headl
           <meshStandardMaterial color="#b499ff" emissive="#8968ff" emissiveIntensity={0.72} />
         </mesh>
       </group>
-      <Html center position={[0, 3.05, 0]} distanceFactor={10}>
-        <div className={`world-place-label is-static is-oracle ${daylight ? "is-day-label" : ""}`}>
-          <span>{loading ? "ORACLE REASONING…" : "ASK WHY · OPTIONAL"}</span>
-          <strong>GPT-5.6 Analysis Observatory</strong>
-          <small>{headline ?? "explains the causal chain; cannot move or invent money"}</small>
-        </div>
-      </Html>
+      {showLabel && (
+        <Html center position={[0, 3.05, 0]} distanceFactor={10} zIndexRange={[16, 8]}>
+          <div className={`world-place-label is-static is-oracle ${daylight ? "is-day-label" : ""}`}>
+            <span>{loading ? "ORACLE REASONING…" : "ASK WHY · OPTIONAL"}</span>
+            <strong>GPT-5.6 Analysis Observatory</strong>
+            <small>{headline ?? "explains the causal chain; cannot move or invent money"}</small>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -937,6 +971,7 @@ function WorldScene(props: TreasuryWorldProps) {
   const complete = props.missionStep >= missionCopy.length;
   const objective = missionCopy[Math.min(props.missionStep, missionCopy.length - 1)] ?? missionCopy[3];
   const failurePathOpen = props.raidActive && props.branch === "baseline" && !complete;
+  const blockingPanelOpen = onboardingOpen || financialMapOpen || forgeOpen;
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -967,6 +1002,7 @@ function WorldScene(props: TreasuryWorldProps) {
   }, []);
 
   const interact = useCallback(() => {
+    if (forgeOpen || financialMapOpen) return;
     if (onboardingOpen) {
       setOnboardingOpen(false);
       showToast("Start inside the glowing ring: press E again to scan Northstar's invoice cargo.");
@@ -1000,8 +1036,10 @@ function WorldScene(props: TreasuryWorldProps) {
         showToast("Action Forge locked. Release the raid to reveal the real weak point.");
         return;
       }
+      heldKeys.current.clear();
+      setOverviewMode(false);
+      setToast("");
       setForgeOpen(true);
-      showToast("Action Forge open. Commit one bounded defense.");
       return;
     }
     if (id === "processor") {
@@ -1018,7 +1056,7 @@ function WorldScene(props: TreasuryWorldProps) {
     }
     props.onAskDirector();
     showToast("Oracle invoked. It will explain the failure chain without touching the ledger.");
-  }, [objective.target, onboardingOpen, props, showToast]);
+  }, [financialMapOpen, forgeOpen, objective.target, onboardingOpen, props, showToast]);
 
   useEffect(() => {
     interactRef.current = interact;
@@ -1029,6 +1067,13 @@ function WorldScene(props: TreasuryWorldProps) {
       return target instanceof HTMLElement && ["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(target.tagName);
     }
     function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setForgeOpen(false);
+        setFinancialMapOpen(false);
+        setOnboardingOpen(false);
+        heldKeys.current.clear();
+        return;
+      }
       if (isTypingTarget(event.target)) return;
       const key = event.key.toLowerCase();
       if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(key)) {
@@ -1081,7 +1126,7 @@ function WorldScene(props: TreasuryWorldProps) {
     const keys = heldKeys.current;
     let x = 0;
     let z = 0;
-    if (!onboardingOpen && !financialMapOpen) {
+    if (!blockingPanelOpen) {
       if (keys.has("a") || keys.has("arrowleft")) x -= 1;
       if (keys.has("d") || keys.has("arrowright")) x += 1;
       if (keys.has("w") || keys.has("arrowup")) z -= 1;
@@ -1104,7 +1149,7 @@ function WorldScene(props: TreasuryWorldProps) {
     }
     updateNearby();
 
-    if (!onboardingOpen && !financialMapOpen) {
+    if (!blockingPanelOpen) {
       intelPositions.forEach((position, index) => {
         const id = `intel-${index}`;
         if (
@@ -1144,6 +1189,21 @@ function WorldScene(props: TreasuryWorldProps) {
         : nearby === "oracle"
           ? "E · ASK GPT ORACLE"
           : null;
+  const nearbyMeaning = nearby === "northstar"
+    ? "Invoice promise · amount, arrival day and payment probability"
+    : nearby === "processor"
+      ? "Cash availability · unrestricted versus legally held reserve"
+      : nearby === "covenant"
+        ? "Credit eligibility · headroom controls whether the revolver can be drawn"
+        : nearby === "payroll"
+          ? "Hard-priority obligation · real people must be paid on Day 28"
+          : nearby === "rift"
+            ? "Controlled stress test · expose or contain the four-link failure chain"
+            : nearby === "forge"
+              ? "Countermeasure decision · change timing, credit or cash preservation"
+              : nearby === "oracle"
+                ? "Causal explanation · GPT advises but never edits the ledger"
+                : "";
 
   return (
     <>
@@ -1160,17 +1220,17 @@ function WorldScene(props: TreasuryWorldProps) {
         </mesh>
       )}
       <VoxelGround daylight={daylight} raidActive={failurePathOpen} />
-      <TreasuryReservoir ratio={props.liquidityRatio} daylight={daylight} />
-      <ProcessorReservePlant raidActive={failurePathOpen} daylight={daylight} />
-      <CovenantBank frozen={failurePathOpen} headroom={props.covenantHeadroomRatio} daylight={daylight} />
+      <TreasuryReservoir ratio={props.liquidityRatio} daylight={daylight} showLabel={false} />
+      <ProcessorReservePlant raidActive={failurePathOpen} daylight={daylight} showLabel={!blockingPanelOpen && nearby === "processor"} />
+      <CovenantBank frozen={failurePathOpen} headroom={props.covenantHeadroomRatio} daylight={daylight} showLabel={!blockingPanelOpen && nearby === "covenant"} />
       <PaymentPriorityBoulevard raidActive={failurePathOpen} daylight={daylight} />
-      <RunwayClocktower day={props.day} daylight={daylight} />
+      <RunwayClocktower day={props.day} daylight={daylight} showLabel={false} />
       <EntityBoundaryCheckpoint daylight={daylight} />
-      <PayrollHabitat daylight={daylight} atRisk={failurePathOpen} />
-      <RaidRift active={props.raidActive && !complete} contained={complete} daylight={daylight} />
-      <ActionForge fortified={props.branch === "fortified"} daylight={daylight} selectedAction={props.actions.find((action) => action.status === "simulated")?.id} />
-      <OracleSpire loading={props.directorLoading} headline={props.directorHeadline} daylight={daylight} />
-      {props.receivables[0] && <RevenueHarbor item={props.receivables[0]} selected={props.receivables[0].id === props.selectedId} daylight={daylight} raidActive={failurePathOpen} onInspect={() => {
+      <PayrollHabitat daylight={daylight} atRisk={failurePathOpen} showLabel={!blockingPanelOpen && nearby === "payroll"} />
+      <RaidRift active={props.raidActive && !complete} contained={complete} daylight={daylight} showLabel={!blockingPanelOpen && nearby === "rift"} />
+      <ActionForge fortified={props.branch === "fortified"} daylight={daylight} selectedAction={props.actions.find((action) => action.status === "simulated")?.id} showLabel={!blockingPanelOpen && nearby === "forge"} />
+      <OracleSpire loading={props.directorLoading} headline={props.directorHeadline} daylight={daylight} showLabel={!blockingPanelOpen && nearby === "oracle"} />
+      {props.receivables[0] && <RevenueHarbor item={props.receivables[0]} selected={props.receivables[0].id === props.selectedId} daylight={daylight} raidActive={failurePathOpen} showLabel={!blockingPanelOpen && nearby === "northstar"} onInspect={() => {
         props.onSelect(props.receivables[0].id);
         showToast(`Northstar: ${Math.round(props.receivables[0].paymentProbability * 100)}% payment probability · $${Math.round(props.receivables[0].amount / 1000)}K expected Day ${props.receivables[0].dueDay}.`);
       }} />}
@@ -1183,6 +1243,7 @@ function WorldScene(props: TreasuryWorldProps) {
           index={index}
           selected={item.id === props.selectedId}
           daylight={daylight}
+          showLabel={false}
           onInspect={() => {
             props.onSelect(item.id);
             showToast(`${item.customer}: ${Math.round(item.paymentProbability * 100)}% payment probability.`);
@@ -1202,7 +1263,7 @@ function WorldScene(props: TreasuryWorldProps) {
         <IntelShard key={index} index={index} position={position} collected={collectedIntel.includes(`intel-${index}`)} />
       ))}
       <FailureChain active={failurePathOpen} contained={props.branch === "fortified" || complete} />
-      <ObjectiveBeacon target={objective.target} complete={complete} />
+      <ObjectiveBeacon target={objective.target} complete={complete || blockingPanelOpen} />
       <Line
         points={[
           [landmarks.northstar.x, 0.12, landmarks.northstar.z],
@@ -1219,55 +1280,63 @@ function WorldScene(props: TreasuryWorldProps) {
       <group ref={playerGroup} position={[-10.2, 0, -3.25]}>
         <VoxelAvatar moving={moving} />
         <TallyBot daylight={daylight} />
-        {promptLabel && (
-          <Html center position={[0, 2.65, 0]} distanceFactor={8}>
-            <button className="world-interact-prompt" type="button" onClick={interact}>
-              <kbd>E</kbd><strong>{promptLabel.replace("E · ", "")}</strong>
-            </button>
-          </Html>
-        )}
       </group>
 
-      {!complete && (
-        <Html center position={[objectiveLandmark.x, 4.2, objectiveLandmark.z]} distanceFactor={8}>
+      {!complete && !blockingPanelOpen && nearby !== objective.target && (
+        <Html center position={[objectiveLandmark.x, 4.2, objectiveLandmark.z]} distanceFactor={8} zIndexRange={[14, 6]}>
           <div className="objective-marker">
             <span>OBJECTIVE {props.missionStep + 1}/4</span>
             <strong>{objectiveLandmark.label}</strong>
-            <small>{nearby === objective.target ? "YOU ARE IN RANGE" : "FOLLOW THE BEAM"}</small>
+            <small>FOLLOW THE MINT BEAM</small>
           </div>
         </Html>
       )}
 
-      {forgeOpen && (
-        <Html center position={[landmarks.forge.x, 3.2, landmarks.forge.z]} distanceFactor={7.2}>
-          <section className="forge-menu" aria-label="Action Forge countermeasures">
-            <div className="forge-menu-head">
-              <div><span>IN-WORLD DECISION</span><strong>Choose one defense</strong></div>
-              <button type="button" onClick={() => setForgeOpen(false)} aria-label="Close Action Forge">×</button>
-            </div>
-            {props.actions.map((action, index) => (
-              <button
-                key={action.id}
-                type="button"
-                className={action.status === "simulated" ? "is-committed" : ""}
-                onClick={() => {
-                  props.onSimulateAction(action.id);
-                  setForgeOpen(false);
-                  showToast(`${action.title} committed. A fortified route is now open.`);
-                }}
-                disabled={action.status === "simulated"}
-              >
-                <i>{index + 1}</i>
-                <span><strong>{action.title}</strong><small>{action.impact} · {action.deadline}</small></span>
-              </button>
-            ))}
-            <p>Ledger guardrails stay hard constraints. Simulated cash is never booked cash.</p>
-          </section>
-        </Html>
-      )}
-
-      <Html fullscreen>
-        <div className={`open-world-hud ${daylight ? "is-day" : "is-night"}`} aria-live="polite">
+      <Html fullscreen zIndexRange={[100, 100]}>
+        <div className={`open-world-hud ${daylight ? "is-day" : "is-night"} ${forgeOpen ? "is-decision-open" : ""}`} aria-live="polite">
+          {forgeOpen && (
+            <>
+              <button className="world-modal-scrim" type="button" onClick={() => setForgeOpen(false)} aria-label="Close Treasury Action Lab" />
+              <section className="forge-menu forge-menu--modal" role="dialog" aria-modal="true" aria-labelledby="forge-decision-title">
+                <div className="forge-menu-head">
+                  <div>
+                    <span>OBJECTIVE 3/4 · TREASURY ACTION LAB</span>
+                    <strong id="forge-decision-title">Choose one visible defense route</strong>
+                    <p>Compare impact, deadline and guardrail. The selected bay will light up in the world.</p>
+                  </div>
+                  <button type="button" onClick={() => setForgeOpen(false)} aria-label="Close Action Lab">×</button>
+                </div>
+                <div className="forge-options">
+                  {props.actions.map((action, index) => {
+                    const visual = actionWorldEffects[index] ?? actionWorldEffects[0];
+                    return (
+                      <button
+                        key={action.id}
+                        type="button"
+                        className={`forge-option is-${visual.tone} ${action.status === "simulated" ? "is-committed" : ""}`}
+                        onClick={() => {
+                          props.onSimulateAction(action.id);
+                          setForgeOpen(false);
+                          showToast(`${action.title} committed. Watch the red chain turn blue.`);
+                        }}
+                        disabled={action.status === "simulated"}
+                      >
+                        <i>{index + 1}</i>
+                        <span className="forge-option-copy">
+                          <em>{visual.label}</em>
+                          <strong>{action.title}</strong>
+                          <small>{action.impact} · deadline {action.deadline}</small>
+                          <p>{visual.world}</p>
+                          <b>GUARDRAIL · {action.guardrail}</b>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="forge-menu-foot"><span>Simulation changes the scenario branch; it never books imaginary cash.</span><kbd>ESC</kbd></div>
+              </section>
+            </>
+          )}
           <div className="world-utility">
             <button type="button" onClick={() => setDaylight((value) => !value)} aria-label="Switch the world between day and night">
               {daylight ? "SUN · DAY" : "MOON · NIGHT"}
@@ -1288,7 +1357,7 @@ function WorldScene(props: TreasuryWorldProps) {
             <div className={`is-${props.threat.toLowerCase()}`}><span>THREAT</span><strong>{props.threat}</strong></div>
             <div className="is-intel"><span>EVIDENCE</span><strong>{intelCount}/4</strong></div>
           </div>
-          {!onboardingOpen && !financialMapOpen && (
+          {!blockingPanelOpen && (
             <aside className={`world-factor-chain ${failurePathOpen ? "is-active" : ""}`} aria-label="Live financial failure chain">
               <span>LIVE CASH CAUSAL CHAIN</span>
               <ol>
@@ -1299,11 +1368,17 @@ function WorldScene(props: TreasuryWorldProps) {
               </ol>
             </aside>
           )}
-          {!onboardingOpen && !financialMapOpen && !complete && (
+          {!blockingPanelOpen && !complete && (
             <div className="world-tally-tip">
               <i aria-hidden="true">T</i>
               <p><span>TALLY EXPLAINS</span>{objective.why}</p>
             </div>
+          )}
+          {promptLabel && !blockingPanelOpen && (
+            <button className="world-interact-prompt world-interact-banner" type="button" onClick={interact}>
+              <kbd>E</kbd>
+              <span><strong>{promptLabel.replace("E · ", "")}</strong><small>{nearbyMeaning}</small></span>
+            </button>
           )}
           {toast && <div className="world-toast">{toast}</div>}
           <div className="world-controls" aria-label="Character controls">

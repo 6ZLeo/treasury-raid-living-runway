@@ -73,7 +73,10 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
   assert.match(openWorld, /keydown/);
   assert.match(openWorld, /WASD MOVE · SHIFT SPRINT · E INTERACT/);
   assert.match(openWorld, /world-interact-prompt/);
-  assert.match(openWorld, /Action Forge countermeasures/);
+  assert.match(openWorld, /Choose one visible defense route/);
+  assert.match(openWorld, /blockingPanelOpen/);
+  assert.match(openWorld, /zIndexRange=\{\[100, 100\]\}/);
+  assert.match(openWorld, /world-interact-banner/);
   assert.match(openWorld, /GPT-5\.6 Analysis Observatory/);
   assert.match(openWorld, /function TallyBot/);
   assert.match(openWorld, /function CashFlowOrb/);
@@ -98,6 +101,9 @@ test("the treasury world is not hidden behind a next/dynamic loading boundary", 
   assert.match(styles, /\.world-financial-map/);
   assert.match(styles, /\.world-factor-chain/);
   assert.match(styles, /\.financial-dimension-grid/);
+  assert.match(styles, /\.world-modal-scrim/);
+  assert.match(styles, /\.forge-menu--modal/);
+  assert.match(styles, /\.is-decision-open \.world-quest/);
   assert.match(styles, /\.world-controls/);
   assert.match(styles, /Legibility floor/);
   assert.match(layout, /\/og-day\.png/);
