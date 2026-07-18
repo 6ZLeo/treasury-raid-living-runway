@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Treasury Raid",
   },
   description:
-    "A bright open-world corporate treasury game with a deterministic 91-day finance twin and GPT-5.6 strategy.",
+    "A bright open-world treasury city where invoice timing, settlement, restricted cash, credit covenants and payroll become playable physical systems.",
   applicationName: "Treasury Raid",
   authors: [{ name: "ZLeo", url: "https://github.com/6ZLeo" }],
   creator: "ZLeo",
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Treasury Raid — The Living Runway",
     description:
-      "Walk the Treasury District, reveal the smallest failure chain and protect the Day 28 payroll neighborhood.",
+      "Follow money from invoice harbor through reserve locks and credit gates, then protect the Day 28 payroll neighborhood.",
     type: "website",
     images: [{ url: "/og-day.png", width: 1672, height: 941 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Treasury Raid — The Living Runway",
-    description: "A bright open-world corporate-liquidity digital twin.",
+    description: "A playable open-world corporate-liquidity digital twin where the city is the financial model.",
     images: ["/og-day.png"],
   },
 };

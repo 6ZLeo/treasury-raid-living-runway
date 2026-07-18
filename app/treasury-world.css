@@ -2526,8 +2526,8 @@ footer > span {
 }
 
 .treasury-open-world {
-  height: 760px;
-  min-height: min(760px, calc(100svh - 84px));
+  height: 840px;
+  min-height: min(840px, calc(100svh - 70px));
   cursor: crosshair;
 }
 
@@ -2536,8 +2536,8 @@ footer > span {
 }
 
 .world-place-label {
-  min-width: 186px;
-  padding: 11px 13px;
+  min-width: 230px;
+  padding: 13px 15px;
   display: grid;
   gap: 5px;
   border: 1px solid rgba(94, 230, 213, 0.34);
@@ -2562,19 +2562,119 @@ button.world-place-label {
 
 .world-place-label > span {
   color: #5ee6d5;
-  font: 750 10px/1 var(--font-geist-mono), monospace;
+  font: 800 11px/1 var(--font-geist-mono), monospace;
   letter-spacing: 0.11em;
 }
 
 .world-place-label > strong {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.1;
 }
 
 .world-place-label > small {
   color: #9fb6b6;
-  font: 600 11px/1.25 var(--font-geist-mono), monospace;
+  font: 650 12px/1.35 var(--font-geist-mono), monospace;
 }
+
+.world-place-label.is-day-label {
+  color: #17383e;
+  border-color: rgba(0, 123, 114, 0.3);
+  border-left-color: #008f83;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 34px rgba(39, 83, 82, 0.16);
+}
+
+.world-place-label.is-day-label > span { color: #007b72; }
+.world-place-label.is-day-label > small { color: #536f72; }
+.world-place-label.is-day-label.is-danger { border-color: rgba(199, 70, 53, 0.38); border-left-color: #d34c3d; }
+.world-place-label.is-day-label.is-danger > span { color: #c74635; }
+.world-place-label.is-day-label.is-forge { border-left-color: #3159b7; }
+.world-place-label.is-day-label.is-forge > span { color: #3159b7; }
+.world-place-label.is-day-label.is-oracle { border-left-color: #7150bb; }
+.world-place-label.is-day-label.is-oracle > span { color: #7150bb; }
+.world-place-label.is-day-label.is-payroll { border-left-color: #a27600; }
+.world-place-label.is-day-label.is-payroll > span { color: #866200; }
+.world-place-label.is-day-label.is-reserve { border-left-color: #8b55bd; }
+.world-place-label.is-day-label.is-covenant { border-left-color: #3159b7; }
+.world-place-label.is-harbor { min-width: 285px; }
+.world-place-label.is-selected { outline: 3px solid rgba(94, 230, 213, 0.28); }
+
+.invoice-crate-mark,
+.harbor-office-mark,
+.reserve-tank-mark,
+.action-bay-mark,
+.evidence-file-mark,
+.tally-body-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #3e2d16;
+  font: 900 9px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.harbor-office-mark {
+  padding: 3px 5px;
+  color: #17434b;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 8px;
+}
+
+.reserve-tank-mark {
+  padding: 3px 5px;
+  color: #075d55;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.reserve-tank-mark.is-locked { color: #73358f; }
+.action-bay-mark { padding: 3px 4px; color: #ffffff; background: rgba(15, 38, 58, 0.76); font-size: 7px; }
+.action-bay-mark.is-active { color: #071f2a; background: #ffffff; box-shadow: 0 0 0 3px rgba(91, 160, 231, 0.22); }
+.evidence-file-mark { padding: 4px 6px; color: #6e4a00; background: rgba(255, 247, 205, 0.94); box-shadow: 0 5px 14px rgba(73, 50, 8, 0.16); }
+.tally-body-mark { color: #087b72; font-size: 7px; letter-spacing: 0.08em; }
+
+.priority-sign {
+  width: 104px;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 5px;
+  color: #17363c;
+  font: 900 9px/1 var(--font-geist-mono), monospace;
+  pointer-events: none;
+}
+
+.priority-sign b {
+  grid-row: span 2;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #007b72;
+}
+
+.priority-sign small { color: #61777a; font-size: 7px; }
+.priority-sign.is-danger { color: #8f2f27; }
+.priority-sign.is-danger b { background: #d64c3e; }
+
+.runway-day-mark,
+.entity-lane-mark,
+.boundary-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font: 850 8px/1 var(--font-geist-mono), monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.runway-day-mark { gap: 4px; }
+.runway-day-mark b { color: #63eedc; font-size: 13px; }
+.entity-lane-mark { width: 72px; font-size: 5px; letter-spacing: -0.01em; }
+.boundary-mark { padding: 3px 5px; color: #5f3000; background: #f3c95b; font-size: 6px; }
 
 .world-place-label.is-danger {
   border-color: rgba(255, 120, 104, 0.52);
@@ -2801,6 +2901,77 @@ button.world-place-label {
 .world-scoreboard .is-contained strong,
 .world-scoreboard .is-secured strong { color: #5ee6d5; }
 .world-scoreboard .is-intel strong { color: #f3cf68; }
+
+.world-factor-chain {
+  position: absolute;
+  top: 150px;
+  right: 22px;
+  width: 310px;
+  padding: 14px;
+  border: 1px solid rgba(94, 230, 213, 0.3);
+  color: #eaf8f5;
+  background: rgba(5, 22, 28, 0.9);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(13px);
+}
+
+.world-factor-chain > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #5ee6d5;
+  font: 850 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+}
+
+.world-factor-chain ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  list-style: none;
+}
+
+.world-factor-chain li {
+  min-height: 45px;
+  padding: 7px 8px;
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(158, 198, 194, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.world-factor-chain li > b {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #06282b;
+  background: #5ee6d5;
+  font: 900 10px/1 var(--font-geist-mono), monospace;
+}
+
+.world-factor-chain li p { margin: 0; display: grid; gap: 4px; }
+.world-factor-chain li strong { font-size: 12px; }
+.world-factor-chain li small { color: #91aaa8; font: 650 9px/1.2 var(--font-geist-mono), monospace; }
+.world-factor-chain li.is-danger { border-color: rgba(255, 120, 104, 0.32); background: rgba(218, 67, 55, 0.1); }
+.world-factor-chain li.is-danger > b { color: #ffffff; background: #e15347; }
+.world-factor-chain li.is-danger small { color: #ffb4aa; }
+
+.open-world-hud.is-day .world-factor-chain {
+  color: #17383e;
+  border-color: rgba(0, 123, 114, 0.24);
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 16px 38px rgba(36, 83, 80, 0.14);
+}
+
+.open-world-hud.is-day .world-factor-chain > span { color: #007b72; }
+.open-world-hud.is-day .world-factor-chain li { border-color: rgba(27, 93, 88, 0.13); background: rgba(231, 242, 238, 0.58); }
+.open-world-hud.is-day .world-factor-chain li small { color: #647c7d; }
+.open-world-hud.is-day .world-factor-chain li.is-danger { border-color: rgba(199, 70, 53, 0.24); background: #fff0ec; }
+.open-world-hud.is-day .world-factor-chain li.is-danger small { color: #9c4b42; }
 
 .world-tally-tip {
   position: absolute;
@@ -3080,6 +3251,107 @@ button.world-place-label {
 .world-onboarding > small { color: #8ba3a1; font-size: 10px; line-height: 1.35; text-align: center; }
 .open-world-hud.is-day .world-onboarding > small { color: #60797b; }
 
+.onboarding-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.onboarding-legend span {
+  min-height: 34px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(158, 198, 194, 0.18);
+  color: #a9bfbc;
+  font: 700 9px/1.2 var(--font-geist-mono), monospace;
+}
+
+.open-world-hud.is-day .onboarding-legend span { color: #536e71; border-color: rgba(34, 104, 99, 0.16); background: #f6f9f7; }
+.onboarding-legend i { width: 12px; height: 12px; flex: 0 0 12px; }
+.onboarding-legend .is-gold { background: #dcae58; }
+.onboarding-legend .is-aqua { background: #31c9ca; }
+.onboarding-legend .is-purple { background: #9a69d1; }
+.onboarding-legend .is-red { background: #e15347; }
+
+.world-financial-map {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  left: 50%;
+  width: min(1040px, calc(100% - 44px));
+  padding: 25px;
+  display: grid;
+  gap: 19px;
+  border: 2px solid #58d7c4;
+  color: #edf9f6;
+  background: rgba(5, 22, 28, 0.97);
+  box-shadow: 0 34px 110px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(21px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.open-world-hud.is-day .world-financial-map {
+  color: #17383e;
+  border-color: #0b8f83;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 34px 110px rgba(37, 82, 79, 0.28);
+}
+
+.financial-map-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; }
+.financial-map-head > div { display: grid; gap: 7px; }
+.financial-map-head span { color: #5ee6d5; font: 850 10px/1 var(--font-geist-mono), monospace; letter-spacing: 0.12em; }
+.open-world-hud.is-day .financial-map-head span { color: #007b72; }
+.financial-map-head h2 { margin: 0; font-size: 28px; }
+.financial-map-head > button { width: 38px; height: 38px; border: 1px solid rgba(160, 200, 196, 0.35); color: inherit; background: transparent; font-size: 24px; cursor: pointer; }
+
+.financial-map-chain {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.financial-map-chain > b { align-self: center; color: #5ee6d5; font-size: 21px; }
+.open-world-hud.is-day .financial-map-chain > b { color: #007b72; }
+.financial-map-chain article { min-width: 0; padding: 14px; display: grid; align-content: start; gap: 9px; border: 1px solid rgba(158, 198, 194, 0.2); background: rgba(255, 255, 255, 0.045); }
+.open-world-hud.is-day .financial-map-chain article { border-color: rgba(34, 104, 99, 0.17); background: #f1f7f4; }
+.financial-map-chain i { width: 29px; height: 25px; display: grid; place-items: center; color: #06282b; background: #5ee6d5; font: 900 9px/1 var(--font-geist-mono), monospace; font-style: normal; }
+.open-world-hud.is-day .financial-map-chain i { color: #ffffff; background: #007b72; }
+.financial-map-chain strong { font-size: 13px; line-height: 1.15; }
+.financial-map-chain p { margin: 0; color: #9db3b1; font: 650 10px/1.55 var(--font-geist-mono), monospace; }
+.open-world-hud.is-day .financial-map-chain p { color: #5f7779; }
+
+.financial-dimension-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.financial-dimension-grid span {
+  min-height: 42px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(158, 198, 194, 0.15);
+  color: #9db3b1;
+  font: 650 9px/1.2 var(--font-geist-mono), monospace;
+}
+
+.financial-dimension-grid b { color: #5ee6d5; font-size: 8px; letter-spacing: 0.08em; }
+.open-world-hud.is-day .financial-dimension-grid span { color: #5b7476; border-color: rgba(34, 104, 99, 0.14); background: #f7faf8; }
+.open-world-hud.is-day .financial-dimension-grid b { color: #007b72; }
+
+.financial-map-rule { padding: 13px 15px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; border-left: 4px solid #f0c44f; background: rgba(240, 196, 79, 0.1); }
+.financial-map-rule strong { color: #f0cd68; font: 850 10px/1 var(--font-geist-mono), monospace; letter-spacing: 0.08em; }
+.open-world-hud.is-day .financial-map-rule strong { color: #7d5d00; }
+.financial-map-rule p { margin: 0; color: #c2d2cf; font-size: 13px; line-height: 1.45; }
+.open-world-hud.is-day .financial-map-rule p { color: #465f63; }
+.financial-map-close { min-height: 46px; border: 0; color: #06282b; background: #5ee6d5; font: 850 11px/1 var(--font-geist-mono), monospace; letter-spacing: 0.08em; cursor: pointer; }
+.open-world-hud.is-day .financial-map-close { color: #ffffff; background: #007b72; }
+
 .world-compass-card {
   position: absolute;
   right: 22px;
@@ -3295,9 +3567,13 @@ button.world-place-label {
     left: 22px;
     right: auto;
   }
-  .world-tally-tip { top: 258px; }
+  .world-factor-chain { top: 182px; right: 22px; width: 300px; }
+  .world-tally-tip { top: 258px; width: min(400px, calc(100% - 360px)); }
   .world-compass-card small { display: none; }
   .world-toast { max-width: calc(100% - 330px); }
+  .financial-map-chain { grid-template-columns: 1fr; }
+  .financial-map-chain > b { justify-self: center; transform: rotate(90deg); }
+  .world-financial-map { max-height: calc(100% - 36px); overflow: auto; }
 }
 
 @media (max-width: 620px) {
@@ -3309,10 +3585,10 @@ button.world-place-label {
   }
   .world-frame--open .world-toolbar { left: 12px; right: 12px; }
   .world-frame--open .world-toolbar div { display: none; }
-  .world-utility { top: 10px; right: 10px; }
+  .world-utility { top: 10px; right: 10px; left: 10px; display: grid; grid-template-columns: repeat(4, 1fr); }
   .world-utility button { min-height: 30px; padding: 0 8px; font-size: 9px; }
   .world-quest {
-    top: 54px;
+    top: 52px;
     left: 12px;
     width: calc(100% - 24px);
     padding: 13px 14px;
@@ -3320,7 +3596,7 @@ button.world-place-label {
   .world-quest > strong { font-size: 17px; }
   .world-quest > p { font-size: 12px; }
   .world-scoreboard {
-    top: 174px;
+    top: 184px;
     left: 12px;
     right: 12px;
     grid-template-columns: repeat(4, 1fr);
@@ -3328,7 +3604,8 @@ button.world-place-label {
   .world-scoreboard > div { min-height: 52px; padding: 7px 5px; }
   .world-scoreboard span { font-size: 8px; }
   .world-scoreboard strong { font-size: 12px; }
-  .world-tally-tip { top: 238px; left: 12px; width: calc(100% - 24px); padding: 9px 10px; }
+  .world-factor-chain { display: none; }
+  .world-tally-tip { top: 248px; left: 12px; width: calc(100% - 24px); padding: 9px 10px; }
   .world-tally-tip p { font-size: 11px; }
   .world-controls { left: 12px; bottom: 12px; }
   .control-pad { width: 110px; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 34px); gap: 4px; }
@@ -3337,8 +3614,9 @@ button.world-place-label {
   .world-compass-card > i,
   .world-compass-card small { display: none; }
   .world-toast { bottom: 92px; max-width: calc(100% - 24px); width: max-content; }
-  .world-place-label { min-width: 155px; }
+  .world-place-label { min-width: 195px; }
   .world-place-label > strong { font-size: 13px; }
+  .world-place-label > small { font-size: 10px; }
   .objective-marker strong { font-size: 13px; }
   .forge-menu { width: min(390px, calc(100vw - 24px)); }
   .world-onboarding {
@@ -3355,7 +3633,14 @@ button.world-place-label {
   .world-meaning-grid > div > i { font-size: 21px; }
   .world-meaning-grid strong { font-size: 11px; }
   .world-meaning-grid small { font-size: 9px; }
+  .onboarding-legend { grid-template-columns: 1fr; }
   .onboarding-controls span { min-height: 29px; padding: 0 7px; font-size: 9px; }
+  .world-financial-map { width: calc(100% - 20px); max-height: calc(100% - 20px); padding: 16px; gap: 13px; }
+  .financial-map-head h2 { font-size: 21px; }
+  .financial-map-chain article { padding: 11px; }
+  .financial-map-chain > b { font-size: 16px; }
+  .financial-dimension-grid { grid-template-columns: 1fr 1fr; }
+  .financial-map-rule { grid-template-columns: 1fr; gap: 7px; }
   .after-action-heading { grid-template-columns: 1fr; gap: 8px; margin-left: 18px; margin-right: 18px; }
   .continuity-mission { margin-left: 12px; margin-right: 12px; }
 }
@@ -3570,7 +3855,7 @@ button.world-place-label {
   box-shadow: 0 40px 120px rgba(22, 43, 48, 0.28);
 }
 
-/* The embedded treasury city remains a high-contrast night map in either shell theme. */
+/* The embedded city owns its legibility palette; daylight remains the in-world default. */
 :root[data-theme="light"] .world-frame {
   --ink: #08151b;
   --ink-2: #0d222b;

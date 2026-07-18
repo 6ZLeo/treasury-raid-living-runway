@@ -723,8 +723,9 @@ export function TreasuryRaidClient() {
           <div className="eyebrow"><span>91-DAY CORPORATE LIQUIDITY TWIN</span><i /></div>
           <h1>Find the smallest chain<br />that can break the company.</h1>
           <p>
-            A walkable treasury district where invoice cargo becomes future cash, the reservoir
-            shows money usable now, and a risk storm makes the path to payroll visible.
+            The city is the financial model: invoices enter through the harbor, cleared cash flows
+            through canals, reserve rules divert it, covenants control the credit bridge, and the
+            highest-priority road ends at real people waiting for payroll.
           </p>
         </div>
         <div className="hero-controls">
@@ -735,8 +736,9 @@ export function TreasuryRaidClient() {
             <i aria-hidden="true">ENTER →</i>
           </button>
           <p className="hero-control-note">
-            Tally, your in-world guide, explains every landmark. Use WASD to move, Shift to sprint
-            and E to interact; touch controls and a day/night switch live inside the world.
+            Tally, your in-world guide, starts with HOW TO PLAY; then follow the mint objective beam. Use FINANCIAL MAP
+            whenever you want the complete object-to-finance legend; CITY OVERVIEW reveals the full chain,
+            and the day/night switch changes lighting without changing the model.
           </p>
         </div>
       </section>
@@ -746,30 +748,31 @@ export function TreasuryRaidClient() {
           <span>RAID PROTOCOL</span>
           <h2 id="play-loop-title">Break the runway. Then beat your own attack.</h2>
           <p>
-            Your score is not points. It is survival probability, covenant air and the smallest
-            shock budget still capable of causing a hard failure.
+            Every visual variable has one financial meaning: size is amount, clocks are timing,
+            color is risk, water is usable liquidity, locked tanks are restricted cash and road
+            rank is settlement priority.
           </p>
         </div>
         <ol>
           <li>
             <span>01 · SCOUT</span>
             <strong>Read the battlefield</strong>
-            <p>Walk into the glowing ring and scan invoice cargo that may arrive after payroll.</p>
+            <p>Scan the $880K Northstar crate. Read its size, arrival clock and payment-risk color.</p>
           </li>
           <li>
             <span>02 · RAID</span>
             <strong>Release the adversary</strong>
-            <p>Open the storm gate and watch the smallest verified failure chain spread.</p>
+            <p>Open the storm gate. Red pulses travel invoice → reserve → covenant → payroll.</p>
           </li>
           <li>
             <span>03 · COUNTERPLAY</span>
-            <strong>Spend optionality</strong>
-            <p>Enter the Action Workshop and build one bounded, ledger-safe defense.</p>
+            <strong>Build a visible defense route</strong>
+            <p>Use prepayment, an early credit draw or reversible capex deferral to restore flow.</p>
           </li>
           <li>
             <span>04 · WIN</span>
             <strong>Erase the certificate</strong>
-            <p>Return to the storm, seal it and prove the Day 28 neighborhood gets paid.</p>
+            <p>Return to the storm and prove blue liquidity reaches every Day 28 payroll home.</p>
           </li>
         </ol>
         <button className="play-loop-cta" type="button" onClick={startGuidedRaid}>

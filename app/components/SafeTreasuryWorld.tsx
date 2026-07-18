@@ -81,10 +81,10 @@ function ContinuityWorld({
   } as CSSProperties;
   const complete = props.missionStep >= 4;
   const fallbackMission = [
-    ["01 · SCOUT", "Walk to Northstar and scan the weak receivable."],
-    ["02 · RAID", "Enter the MVB Rift and release the failure chain."],
-    ["03 · COUNTERPLAY", "Commit one ledger-safe defense at the Action Forge."],
-    ["04 · CONTAIN", "Return to the MVB Rift and seal the breach."],
+    ["01 · SCOUT", "Scan the Northstar cargo: amount, arrival clock and payment risk."],
+    ["02 · RAID", "Release invoice → reserve → covenant → payroll failure propagation."],
+    ["03 · COUNTERPLAY", "Build one route that restores usable cash before Day 28."],
+    ["04 · CONTAIN", "Seal the stress-test gate and verify payroll settlement."],
   ][Math.min(props.missionStep, 3)];
 
   return (
@@ -112,7 +112,7 @@ function ContinuityWorld({
           <div className="reservoir-gauge">
             <i />
           </div>
-          <span>TREASURY RESERVOIR</span>
+          <span>USABLE LIQUIDITY RESERVOIR</span>
           <strong>{Math.round(props.liquidityRatio * 100)}% reachable</strong>
         </section>
 
@@ -123,14 +123,14 @@ function ContinuityWorld({
           }
         >
           <div className="citadel-shield"><i /></div>
-          <span>DEBT CITADEL</span>
-          <strong>{Math.round(props.covenantHeadroomRatio * 100)}% covenant air</strong>
+          <span>COVENANT CREDIT BANK</span>
+          <strong>{Math.round(props.covenantHeadroomRatio * 100)}% headroom · draw gate</strong>
         </section>
 
         <section className="continuity-payroll">
           <div><i /><i /><i /></div>
-          <span>PAYROLL HABITAT</span>
-          <strong>protected obligation</strong>
+          <span>DAY 28 PAYROLL NEIGHBORHOOD</span>
+          <strong>people · hard-priority obligation</strong>
         </section>
 
         <div className="continuity-receivables" aria-label="Receivable towers">
@@ -203,9 +203,9 @@ function ContinuityWorld({
         </section>
 
       <div className="continuity-legend">
-        <span><i className="legend-cash" /> cash / healthy</span>
-        <span><i className="legend-watch" /> timing risk</span>
-        <span><i className="legend-fail" /> failure path</span>
+        <span><i className="legend-cash" /> aqua = usable cash</span>
+        <span><i className="legend-watch" /> gold = timing risk</span>
+        <span><i className="legend-fail" /> red = failure propagation</span>
         <strong>The same mission remains fully playable without WebGL.</strong>
       </div>
     </div>
