@@ -244,6 +244,14 @@ export function SafeTreasuryWorld(props: TreasuryWorldProps) {
   useEffect(() => {
     clearDeadline();
     const capabilityCheck = window.setTimeout(() => {
+      const requestedMode = new URLSearchParams(window.location.search).get("world");
+      if (requestedMode === "2d") {
+        enterContinuityMode(
+          "2D continuity mode was selected explicitly. Every mission and ledger control remains operational.",
+        );
+        return;
+      }
+
       if (!supportsWebGL()) {
         enterContinuityMode(
           "WebGL or hardware acceleration is unavailable. The full 2D twin remains operational.",

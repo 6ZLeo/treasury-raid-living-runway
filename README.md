@@ -7,6 +7,8 @@ for OpenAI Build Week. It turns a 91-day event ledger into a semantic 3D treasur
 city, searches for the smallest plausible shock chain that creates a hard
 failure, and lets the player negotiate and simulate bounded countermeasures.
 
+![Treasury Raid: The Living Runway](public/og-day.png)
+
 This is not a 13-week spreadsheet wrapped in game graphics. The core product
 loop is:
 
@@ -19,7 +21,9 @@ loop is:
 
 ## Live product
 
-[Open the private Treasury Raid deployment](https://treasury-raid-living-runway.zleo666666.chatgpt.site)
+- [Play Treasury Raid](https://treasury-raid-living-runway.zleo666666.chatgpt.site)
+- [Watch the 2:53 demo](https://vimeo.com/1212049064)
+- [View the Devpost project](https://devpost.com/software/treasury-raid-the-living-runway)
 
 The Raid Director works in deterministic fallback mode when OPENAI_API_KEY is
 absent. Configure the key and optionally OPENAI_MODEL to enable live structured

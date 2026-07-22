@@ -1174,6 +1174,15 @@ function WorldScene(props: TreasuryWorldProps) {
   });
 
   const objectiveLandmark = landmarks[objective.target];
+  const guideToObjective = useCallback(() => {
+    const target = landmarks[objective.target];
+    player.current.set(target.x, 0, target.z + 1.1);
+    if (playerGroup.current) playerGroup.current.position.copy(player.current);
+    heldKeys.current.clear();
+    setOverviewMode(false);
+    updateNearby();
+    showToast(`Tally guided you to ${target.label}. Press E when you are ready.`);
+  }, [objective.target, showToast, updateNearby]);
   const promptLabel = nearby === "northstar"
     ? "E · SCAN RECEIVABLE"
     : nearby === "rift"
@@ -1343,12 +1352,19 @@ function WorldScene(props: TreasuryWorldProps) {
             </button>
             <button type="button" onClick={() => setOverviewMode((value) => !value)}>{overviewMode ? "FOLLOW PLAYER" : "CITY OVERVIEW"}</button>
             <button type="button" onClick={() => { setOnboardingOpen(false); setFinancialMapOpen(true); }}>FINANCIAL MAP</button>
+            <button type="button" onClick={() => {
+              props.onAskDirector();
+              showToast("GPT-5.6 Raid Director invoked with ledger-authoritative evidence.");
+            }}>ASK GPT-5.6</button>
             <button type="button" onClick={() => { setFinancialMapOpen(false); setOnboardingOpen(true); }}>HOW TO PLAY</button>
           </div>
           <div className={`world-quest ${complete ? "is-complete" : ""}`}>
             <span>{complete ? "DISTRICT SECURED" : objective.label}</span>
             <strong>{complete ? "Payroll runway secured" : objective.title}</strong>
             <p>{complete ? "Free-roam the district, visit the Oracle, or replay for a stronger score." : objective.instruction}</p>
+            {!complete && !blockingPanelOpen && (
+              <button type="button" onClick={guideToObjective}>GUIDE ME TO OBJECTIVE</button>
+            )}
             {complete && <button type="button" onClick={props.onReset}>REPLAY RAID</button>}
           </div>
           <div className="world-scoreboard">
